@@ -1,0 +1,30 @@
+# Sur le bout de la langue
+
+Un jeu télé maison à trois joueurs : un quiz où l'on mange de plus en plus piquant.
+
+- **Le PC** (`index.html`) affiche le show. Rien à y toucher pendant la partie.
+- **Les joueurs** scannent le QR code : leur téléphone devient leur buzzer (`joueur.html`).
+- **Le présentateur** scanne en premier : son téléphone devient la régie (`hote.html`), avec les réponses, les points et les questions.
+
+## Le soir du jeu
+
+1. Ouvre la page sur le PC branché à la télé, puis clique sur « Allumer le plateau ».
+2. Le présentateur scanne le premier QR code.
+3. Les trois joueurs scannent le suivant et testent leur buzzer.
+4. Le présentateur lance l'émission depuis son téléphone.
+
+Tout le monde a besoin d'Internet (Wi-Fi ou 4G), pas forcément du même réseau.
+
+## Si un téléphone lâche
+
+Le clavier du PC marche toujours : `Espace` la suite, `1` `2` `3` buzzer, `V` bon, `B` bon et il offre une bouchée, `X` faux, `L` puis un numéro pour le lait, `Z` annuler, `F` plein écran, `S` son, `H` réafficher le QR du présentateur dans le salon.
+
+## Les questions
+
+`questions.js` contient les questions de départ. Ce dépôt est public : les vrais dossiers sur les copains se tapent depuis la régie (Plus, puis Modifier les questions). Ils sont enregistrés sur le PC de la soirée, dans son navigateur.
+
+## Comment ça communique
+
+Aucun serveur à installer. Les pages s'échangent des messages par des relais MQTT publics, plusieurs en même temps, et chiffrés avec le code de la partie (`reseau.js`).
+
+Bibliothèques : [MQTT.js](https://github.com/mqttjs/MQTT.js) et [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator), licence MIT. Polices : Nunito et Bowlby One, licence OFL.

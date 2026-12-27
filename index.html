@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Sur le bout de la langue</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#120204">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/langue-3.webp">
+<link rel="stylesheet" href="polices/polices.css">
+<link rel="stylesheet" href="show.css">
+</head>
+<body>
+<script>if(matchMedia("(pointer:coarse) and (max-width:900px)").matches&&!location.search.includes("tele"))location.replace("joueur.html"+location.hash)</script>
+<main id="tv">
+<canvas id="plateau" role="img" aria-label="Le plateau de l’émission : une scène en forme de langue, un point d’interrogation en feu, trois pupitres et le public"></canvas>
+<section class="sc ombre" id="titre"><div id="logo"><img src="img/logo.webp" alt="Sur le bout de la langue"><i></i></div><div id="carte" class="or"><div><h2 id="carteT"></h2><p id="carteS"></p><div id="qr"></div><div id="code"></div></div></div><div id="places"></div></section>
+<section class="sc" id="niveau" hidden><img id="grande" alt=""><div id="nTexte"><h2 id="nNum" class="relief"></h2><div id="nBande" class="or"><p><span id="nNom"></span><small id="nBouchee"></small></p></div><div id="croque" class="gros" aria-live="polite"></div></div></section>
+<section class="sc ombre" id="question" hidden><div id="hab">
+<div class="lignes"><span id="cat"></span><span id="jauge"></span></div>
+<div id="qBande" class="or"><div><h1 id="bandeau"></h1></div><div id="rond"><div id="chrono"></div></div></div>
+<div id="choix"></div><div id="info" aria-live="polite"></div><div id="scores"></div></div></section>
+<section class="sc ombre" id="sortie" hidden><div class="bas"><h2 id="sNom" class="relief"></h2><div id="sBande" class="or"><p id="sTexte"></p></div><div id="egal"></div></div></section>
+<section class="sc ombre" id="podium" hidden><div class="bas"><h2 id="pNom" class="relief"></h2><div id="marches"></div></div><canvas id="pluie" aria-hidden="true"></canvas></section>
+<div id="pilote" aria-hidden="true"><div id="langueT"></div><div id="eclair"></div></div>
+<div id="allume"><button id="lancer" class="gros">Allumer le plateau</button></div>
+<div id="reseau" role="status">Connexion aux téléphones…</div>
+</main>
+<script src="lib/mqtt.min.js"></script>
+<script src="lib/qrcode.js"></script>
+<script src="reseau.js"></script>
+<script src="questions.js"></script>
+<script src="plateau.js"></script>
+<script src="show.js"></script>
+</body>
+</html>

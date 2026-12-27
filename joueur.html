@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mon buzzer</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#120204">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/langue-3.webp">
+<link rel="stylesheet" href="polices/polices.css">
+<link rel="stylesheet" href="telephone.css">
+</head>
+<body>
+<main id="app" class="joueur">
+<section id="entree"><img class="logo" src="img/logo.webp" alt="Sur le bout de la langue"><form id="form"><label>Ton nom<input id="nom" maxlength="14" autocomplete="off" enterkeyhint="go" required></label><label id="lCode">Code affiché sur la télé<input id="code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label><button class="gros">Prendre ma place</button></form><p id="mot" role="status"></p><div id="reprendre"></div></section>
+<section id="jeu" hidden><header><b id="moi"></b><span id="pts"></span></header><p id="dit" role="status"></p>
+<button id="buzzer" aria-label="Buzzer"><i></i></button>
+<footer><button id="secoue" aria-pressed="false">Buzzer en secouant</button><button id="partir">Quitter</button></footer></section>
+<div id="reseau" role="status" hidden>Connexion…</div>
+</main>
+<script src="lib/mqtt.min.js"></script>
+<script src="reseau.js"></script>
+<script src="joueur.js"></script>
+</body>
+</html>

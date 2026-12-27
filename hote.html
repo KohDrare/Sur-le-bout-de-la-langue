@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Régie du présentateur</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#120204">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/langue-3.webp">
+<link rel="stylesheet" href="polices/polices.css">
+<link rel="stylesheet" href="telephone.css">
+</head>
+<body>
+<main id="app" class="hote">
+<p id="vide">Scanne le QR « Le présentateur » affiché sur la télé.</p>
+<div id="regie" hidden>
+<header><b id="ou"></b><span id="temps"></span></header>
+<section id="fiche"><small id="cat"></small><h1 id="q"></h1><ol id="choix"></ol><p id="rep"></p><p id="note"></p></section>
+<section id="action"></section>
+<section id="joueurs"></section>
+<section id="outils"></section>
+<p id="suivante"></p>
+</div>
+<div id="reseau" role="status" hidden>Connexion…</div>
+</main>
+<dialog id="editeur" aria-labelledby="eT"><h2 id="eT">Les questions</h2><p>Tes changements sont enregistrés seulement sur le PC de la soirée.</p><div id="eCorps"></div><div class="pied"><button class="gros" id="eOk">Enregistrer</button><button id="eNon">Fermer</button></div></dialog>
+<dialog id="menu" aria-labelledby="mT"><h2 id="mT"></h2><div id="mCorps"></div><button id="mNon">Fermer</button></dialog>
+<script src="lib/mqtt.min.js"></script>
+<script src="reseau.js"></script>
+<script src="questions.js"></script>
+<script src="hote.js"></script>
+</body>
+</html>
