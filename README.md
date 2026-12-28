@@ -39,6 +39,10 @@ Le clavier du PC marche toujours : `Espace` la suite, `1` `2` `3` buzzer, `V` bo
 
 Un niveau marqué `rafale` dans `questions.js` se joue sans buzzer : chaque joueur choisit entre deux boutons sur son téléphone, puis l'image s'affiche avec la réponse. Une bonne réponse vaut 1 point, une mauvaise une bouchée. Le niveau 2 est « Pokémon ou IKEA ? », en 10 noms. Au clavier : `1` `2` `3` votent le premier choix, `4` `5` `6` le second. Les images viennent de PokeAPI et d'ikea.com, il faut donc Internet sur le PC.
 
+### Les manches portraits
+
+Un niveau marqué `portraits` se joue au buzzer. La télé ne montre que le haut du crâne (`cadre`), puis la photo entière avec la réponse. Le niveau 3 est « Qui est-ce ? ». Les photos des proches (`perso`) ne vont jamais dans ce dépôt : le présentateur les ajoute depuis la régie, dans « Plus », et elles restent sur le PC de la soirée. Tant qu'une photo manque, sa question est sautée.
+
 ## Comment ça communique
 
 Aucun serveur à installer. Les pages s'échangent des messages par des relais MQTT publics, plusieurs en même temps, et chiffrés avec le code de la partie (`reseau.js`).

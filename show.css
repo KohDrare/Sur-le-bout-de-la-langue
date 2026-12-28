@@ -120,3 +120,9 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}[h
 .quatre{gap:1.2cqh 2cqw!important}.quatre .barre{height:7.6cqh}.quatre .barre>div{font-size:min(3.9cqh,2.5cqw)}
 .duel .barre>div{justify-content:center;font-size:min(5cqh,3cqw)}
 #nManche{margin:3.4cqh 0 0;font-weight:400;font-size:min(8cqh,4.6cqw);animation:arrive .5s 1s both}#niveau.mange #nManche{display:none}
+
+/* « Qui est-ce ? » */
+#photo.cadre{width:auto;height:auto}#photo.cadre>div{position:relative;padding:0;background:#120204;border-radius:3.4cqh}
+#photo.cadre #photoI{position:absolute;max-width:none;object-fit:fill}
+#photo.glisse>div,#photo.glisse #photoI{transition:width .9s,height .9s,left .9s,top .9s;transition-timing-function:cubic-bezier(.3,1.2,.4,1)}
+.devoile #qBande,.devoile .lignes{display:none}

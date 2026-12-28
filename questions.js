@@ -7,10 +7,14 @@ const POKE = n => `https://raw.githubusercontent.com/PokeAPI/sprites/master/spri
 const IKEA = f => `https://www.ikea.com/be/fr/images/products/${f}_s5.jpg`;
 const poke = (q, n, note) => ({ cat: 'Pokémon ou IKEA ?', q, choix: ['Pokémon', 'IKEA'], r: 'Pokémon', note, img: POKE(n) });
 const ikea = (q, f, note) => ({ cat: 'Pokémon ou IKEA ?', q, choix: ['Pokémon', 'IKEA'], r: 'IKEA', note, img: IKEA(f) });
+// Un niveau « portraits » se joue au buzzer : on ne voit que le haut du crâne, la photo entière se dévoile avec la réponse.
+// cadre : la partie visible au début [gauche, haut, droite, bas], de 0 à 1.
+// perso : photo d'un proche, jamais dans ce dépôt public. Elle s'ajoute depuis la régie (Plus) et reste sur le PC. Sans elle, la question est sautée.
+const qui = (r, img, cadre, note = '') => ({ cat: 'Qui est-ce ?', q: 'Qui est-ce ?', r, img, cadre, note });
 const NIVEAUX = [
   { nom: 'Tiède', bouchee: 'Sauce douce' },
   { nom: 'Ça chauffe', bouchee: 'Sauce piquante', manche: 'Pokémon ou IKEA ?', rafale: true },
-  { nom: 'Ça monte', bouchee: 'Piquant et pointe de wasabi' },
+  { nom: 'Ça monte', bouchee: 'Piquant et pointe de wasabi', manche: 'Qui est-ce ?', portraits: true },
   { nom: 'Au secours', bouchee: 'Sauce forte et wasabi' },
   { nom: 'En feu', bouchee: 'Tout en même temps' },
 ];
@@ -36,11 +40,13 @@ const QUESTIONS = [
     ikea('KNAGGLIG', 'knagglig-boite-pin__1191243_pe900582', 'Une caisse en bois.'),
   ],
   [
-    { cat: 'Culture du vide', q: 'Quelle banque a envoyé le message « Test Cédric », et fait paniquer Internet ?', choix: ['Crédit Agricole', 'Boursorama'], r: 'Crédit Agricole' },
-    { cat: 'Culture du vide', q: 'Laquelle de ces recettes a vraiment existé sur TikTok ?', choix: ['Le café à la harissa', 'Le tiramisu au Babybel'], r: 'Le café à la harissa' },
-    { cat: 'Dossier', q: 'Qui de vous trois s’endormirait le premier à un mariage ?', r: 'La table vote', note: 'Le désigné reprend une bouchée.' },
-    { cat: 'Dossier', q: 'Qui de vous trois a l’historique de recherche le plus gênant ?', r: 'La table vote', note: 'Le désigné reprend une bouchée.' },
-    { cat: 'Dossier', q: 'Qui de vous trois met le plus de temps à répondre à un message ?', r: 'La table vote', note: 'Le désigné reprend une bouchée.' },
+    qui('Kanye West', 'img/qui-1.webp', [.16, 0, .84, .226], 'Et non, pas Donald Trump.'),
+    qui('John Pork', 'img/qui-2.webp', [.28, .165, .88, .285]),
+    qui('Charlie Kirk', 'img/qui-3.webp', [.18, .045, .76, .19]),
+    qui('Kanye West', 'img/qui-4.webp', [0, 0, 1, .405], 'Encore lui. Pas 6ix9ine.'),
+    qui('Cristiano Ronaldo', 'img/qui-5.webp', [.17, .03, .83, .17]),
+    { ...qui('Jonas', '', [.34, .075, .88, .225]), perso: 'Jonas' },
+    qui('Kanye West', 'img/qui-7.webp', [.03, 0, .97, .345], 'Toujours lui. Pas Ice Spice.'),
   ],
   [
     { cat: 'Culture du vide', q: 'Quel fruit, scotché à un mur, s’est vendu 6,2 millions de dollars en 2024 ?', r: 'Une banane', note: 'L’acheteur l’a mangée.' },
