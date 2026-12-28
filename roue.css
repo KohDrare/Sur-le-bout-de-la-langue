@@ -1,11 +1,10 @@
 /* Le tapis : même dessin sur la télé et sur les téléphones */
-.tapis{--u:1px;display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:calc(var(--u)*6)}
+.tapis{--u:1px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:calc(var(--u)*6)}
 .case{position:relative;grid-column:span 3;display:flex;align-items:center;justify-content:center;gap:.4em;padding:0;margin:0;border:calc(var(--u)*2) solid #ffc93c;border-radius:calc(var(--u)*10);background:#3a070c;color:#fff3e2;font:900 calc(var(--u)*17)/1 Nunito,sans-serif;min-height:0;transition:opacity .3s,filter .3s}
 .case.num span{font:400 calc(var(--u)*23)/1 var(--titre)}.case small{font-size:.72em;color:#ffd98a}.case.num:not(.c-n0){flex-direction:column;gap:.1em}
 .case.c-n0{grid-column:1/-1}
 .case.c-rouge,.case.rouge{background:linear-gradient(#ee2b36,#a5131d)}.case.c-noir,.case.noir{background:linear-gradient(#2b1215,#0c0304)}.case.zero{background:linear-gradient(#ffe07a,#ff8a1a);color:#5c060d}.case.zero small{color:#5c060d}
-.case.c-t1,.case.c-t2,.case.c-t3{flex-direction:column;gap:.15em;font-size:calc(var(--u)*15)}
-.case.c-rouge,.case.c-noir,.case.c-pair,.case.c-impair,.case.c-bas,.case.c-haut{grid-column:span 5}.case.c-rouge small,.case.rouge small{color:#ffe7bd}
+.case.c-rouge,.case.c-noir,.case.c-pair,.case.c-impair,.case.c-bas,.case.c-haut{grid-column:span 4}.case.c-rouge small,.case.rouge small{color:#ffe7bd}
 .case em{position:absolute;right:calc(var(--u)*-3);top:calc(var(--u)*-7);display:flex;font-style:normal;z-index:1}
 .jeton{display:grid;place-items:center;width:calc(var(--u)*30);height:calc(var(--u)*30);border-radius:50%;background:radial-gradient(var(--c) 56%,#0000 58%),repeating-conic-gradient(#fff 0 30deg,var(--c) 0 60deg);color:#fff;font:900 calc(var(--u)*15)/1 Nunito,sans-serif;text-shadow:0 1px 2px #000a;box-shadow:0 calc(var(--u)*2) calc(var(--u)*5) #000c;animation:pionTombe .22s both}.jeton+.jeton{margin-left:calc(var(--u)*-9)}
 @keyframes pionTombe{from{transform:translateY(-60%) scale(1.5);opacity:0}}
@@ -31,7 +30,7 @@
 #casino,#miCorps{display:flex;flex-direction:column;gap:12px}#casino{flex:1;min-height:0;margin-top:10px}#casino .tapis{flex:1;min-height:0;max-height:440px;grid-auto-rows:minmax(0,1fr)}#miCorps .tapis{grid-auto-rows:52px}
 #miCorps{margin:14px 0 18px}#mises .gros{width:100%}.joue #dit{min-height:1.5em;margin-top:8px}
 .reste{text-align:center;color:#ffd98a;font-size:17px;text-shadow:0 1px 6px #000;text-wrap:balance}.reste:empty{display:none}
-.valeurs{display:grid;grid-template-columns:repeat(3,1fr) 1.5fr 1.6fr;gap:7px}.val{min-height:52px;border-radius:99px;background:#2a0508;border:2px solid #c98a22;padding:0 4px;font-size:16px}.val[aria-pressed=true]{background:linear-gradient(#ffe58a,#ffbe2a);color:#4a060b}.val:disabled{opacity:.35}.efface{background:none}.valeurs:has(.val[hidden]){grid-template-columns:1fr}
+.valeurs{display:grid}.val{min-height:52px;border-radius:99px;background:#2a0508;border:2px solid #c98a22;padding:0 4px;font-size:16px}.val:disabled{opacity:.35}.efface{background:none}
 .joue::before{content:"";position:absolute;inset:0;background:#120204b8}.joue #dit{position:relative}.joue.main #dit{font-size:clamp(26px,8vw,38px)}.joue.main{background-blend-mode:normal}#joueurs .n small{white-space:normal}
 .sorti .tapis{opacity:.5}
 .laroue{grid-column:1/-1;background:linear-gradient(#ee2b36,#a5131d);font-size:18px;min-height:56px}.p .c:disabled{opacity:.3}

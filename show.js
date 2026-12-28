@@ -116,7 +116,7 @@ const finRoue=()=>{clearTimeout(finTour);finTour=0;cyl.vide()},peutRoue=()=>allu
 const max=i=>bourse(E.scores[i],E.out===i);
 function ouvrirRoue(){if(!peutRoue())return;retenir();stop();arme='';finRoue();E.roue={num:Date.now(),phase:'mises',mises:[{},{},{}],res:null,bilan:null};joue('mises');montrer()}
 function miser(i,m){const r=E.roue;if(r?.phase!=='mises'||!miseValable(m,max(i)))return;const plus=total(m)>total(r.mises[i]);r.mises[i]=m;if(plus)joue('jeton');montrer()}
-function lancerRoue(){const r=E.roue;if(r?.phase!=='mises')return;r.phase='tourne';let x;do x=crypto.getRandomValues(new Uint8Array(1))[0];while(x>=247);r.res=x%13;
+function lancerRoue(){const r=E.roue;if(r?.phase!=='mises')return;r.phase='tourne';let x;do x=crypto.getRandomValues(new Uint8Array(1))[0];while(x>=252);r.res=x%9;
  cyl.lancer(r.res,DUREE,q=>joue('cran',q));joue('roule',DUREE/1000);montrer();const n=r.num;clearTimeout(finTour);finTour=setTimeout(()=>{if(E.roue?.num===n&&E.roue.phase==='tourne')payer()},DUREE+250)}
 function payer(){const r=E.roue;r.bilan=r.mises.map((m,i)=>E.out===i?null:bilanMise(m,E.scores[i],r.res));r.bilan.forEach((b,i)=>{if(b)E.scores[i]+=b.d});r.phase='resultat';
  if(r.bilan.some(b=>b?.d>0)){joue('jackpot');anime($('eclair'),'va')}else joue(r.res?'faux2':'gong');montrer()}

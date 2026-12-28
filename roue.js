@@ -1,15 +1,15 @@
 /* La roue : le cylindre, le tapis et les règles des mises, partagés par la télé, la régie et les joueurs.
-   13 cases, de 0 à 12. Le zéro fait perdre toutes les mises sauf celles posées sur lui, et tout le monde croque. */
+   9 cases, de 0 à 8. Le zéro fait perdre toutes les mises sauf celles posées sur lui, et tout le monde croque. */
 /* Numéro de version : à augmenter à chaque mise à jour, ici et dans les « ?v= » des trois pages.
    Un téléphone resté sur une vieille page se recharge tout seul, et la régie dit quand c'est le PC qui est en retard. */
-const VERSION=4;
+const VERSION=5;
 const aJour=v=>{if(!(v>VERSION))return;try{if(sessionStorage.getItem('sbl-v')==v)return;sessionStorage.setItem('sbl-v',v)}catch{return}location.reload()};
-const ROUGES=[1,3,5,8,10,12],CYLINDRE=[0,8,11,3,6,12,9,1,4,10,7,5,2],JETONS=['#2f7dff','#19a463','#ff7a1a'];
+const ROUGES=[1,4,6,7],CYLINDRE=[0,7,2,4,5,1,8,6,3],JETONS=['#2f7dff','#19a463','#ff7a1a'];
 const couleur=n=>n===0?'zero':ROUGES.includes(n)?'rouge':'noir';
 /* case : [libellé, ce qu'elle rend pour 1 point misé, numéros gagnants] */
 const CASES={};
-for(let n=0;n<13;n++)CASES['n'+n]=[String(n),12,x=>x===n];
-Object.assign(CASES,{t1:['1 à 4',3,x=>x>0&&x<5],t2:['5 à 8',3,x=>x>4&&x<9],t3:['9 à 12',3,x=>x>8],rouge:['Rouge',2,x=>couleur(x)==='rouge'],pair:['Pair',2,x=>x>0&&x%2===0],bas:['1 à 6',2,x=>x>0&&x<7],noir:['Noir',2,x=>couleur(x)==='noir'],impair:['Impair',2,x=>x%2===1],haut:['7 à 12',2,x=>x>6]});
+for(let n=0;n<9;n++)CASES['n'+n]=[String(n),8,x=>x===n];
+Object.assign(CASES,{rouge:['Rouge',2,x=>couleur(x)==='rouge'],pair:['Pair',2,x=>x>0&&x%2===0],bas:['1 à 4',2,x=>x>0&&x<5],noir:['Noir',2,x=>couleur(x)==='noir'],impair:['Impair',2,x=>x%2===1],haut:['5 à 8',2,x=>x>4]});
 const nomCase=c=>c[0]==='n'&&c!=='noir'?'le '+CASES[c][0]:CASES[c][0].toLowerCase();
 const total=m=>Object.values(m||{}).reduce((a,b)=>a+b,0);
 /* sans point, on joue un seul jeton : perdu, c'est une bouchée au lieu d'un point */
@@ -21,7 +21,7 @@ const pts=n=>`${n} point${Math.abs(n)>1?'s':''}`;
 
 /* Le tapis. Avec « toucher », les cases sont des boutons. */
 function Tapis(racine,toucher){const C={};racine.classList.add('tapis');racine.replaceChildren();
- for(const c of ['n0','n1','n2','n3','n4','t1','n5','n6','n7','n8','t2','n9','n10','n11','n12','t3','rouge','pair','bas','noir','impair','haut']){const [nom,x]=CASES[c],b=document.createElement(toucher?'button':'div'),s=document.createElement('span'),k=document.createElement('small'),j=document.createElement('em');
+ for(const c of ['n0','n1','n2','n3','n4','n5','n6','n7','n8','rouge','pair','bas','noir','impair','haut']){const [nom,x]=CASES[c],b=document.createElement(toucher?'button':'div'),s=document.createElement('span'),k=document.createElement('small'),j=document.createElement('em');
   const num=c[0]==='n'&&c!=='noir';b.className='case c-'+c+(num?' num '+couleur(+c.slice(1)):'');s.textContent=c==='n0'&&toucher?'0':nom;k.textContent='×'+x;b.append(s,k,j);if(toucher){b.type='button';b.onclick=()=>toucher(c)}C[c]=b;racine.append(b)}
  return {C,jetons(f){for(const c in C)C[c].lastChild.replaceChildren(...f(c))},
   gagne(res){for(const c in C){const g=res!==null&&CASES[c][2](res);C[c].classList.toggle('ok',g);C[c].classList.toggle('ko',res!==null&&!g)}}}}
@@ -30,17 +30,17 @@ const pion=(i,v)=>{const e=document.createElement('i');e.className='jeton';e.sty
 /* Le panneau de mise d'un joueur. « envoyer » reçoit toutes ses mises à chaque changement. */
 function Panneau(racine,envoyer){const el=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e};
  const reste=el('p','reste'),tap=el('div'),bas=el('div','valeurs');racine.replaceChildren(reste,tap,bas);
- let P={i:0,max:0,sec:false,ouvert:false},m={},v=1;
- const pose=c=>{const l=P.max-total(m);if(!P.ouvert)return;if(l<=0){if(P.max===1){m={[c]:1};return change()}navigator.vibrate?.(60);return}m[c]=(m[c]||0)+Math.min(l,v==='tout'?l:v);change()},T=Tapis(tap,pose);
+ let P={i:0,max:0,sec:false,ouvert:false},m={};
+ const pose=c=>{const l=P.max-total(m);if(!P.ouvert)return;if(l<=0){if(P.max===1){m={[c]:1};return change()}navigator.vibrate?.(60);return}m[c]=(m[c]||0)+1;change()},T=Tapis(tap,pose);
  const change=()=>{navigator.vibrate?.(20);peindre();envoyer({...m})};
- const B=[[1,'1'],[2,'2'],[5,'5'],['tout','Tapis']].map(([x,t])=>{const b=el('button','val');b.type='button';b.textContent=t;b.onclick=()=>{v=x;peindre()};bas.append(b);return [x,b]}),ef=el('button','val efface');ef.type='button';ef.textContent='Effacer';ef.onclick=()=>{m={};change()};bas.append(ef);
- function peindre(){const l=P.max-total(m);reste.textContent=!P.max||!P.ouvert?'':P.sec?'Plus de points : ton jeton vaut une bouchée. Perdu, tu croques.':l?`Il te reste ${pts(l)} à miser`:'Tu as tout misé';
-  for(const [x,b] of B){b.hidden=P.sec;b.disabled=!P.ouvert||x!=='tout'&&x>P.max;b.setAttribute('aria-pressed',v===x)}ef.disabled=!P.ouvert||!total(m);bas.hidden=!P.ouvert;
+ const ef=el('button','val efface');ef.type='button';ef.textContent='Effacer';ef.onclick=()=>{m={};change()};bas.append(ef);
+ function peindre(){const l=P.max-total(m);reste.textContent=!P.max||!P.ouvert?'':P.sec?'Plus de points : ton jeton vaut une bouchée. Perdu, tu croques.':l?`Un appui = 1 point. Il t’en reste ${l}.`:'Tu as tout misé';
+  ef.disabled=!P.ouvert||!total(m);bas.hidden=!P.ouvert;
   T.jetons(c=>m[c]?[pion(P.i,m[c])]:[]);for(const c in T.C)T.C[c].disabled=!P.ouvert}
- return {maj(p){P={...P,...p};if(p.mises)m={...p.mises};if(v!=='tout'&&v>P.max)v=1;T.gagne(p.res??null);peindre()},get mises(){return {...m}}}}
+ return {maj(p){P={...P,...p};if(p.mises)m={...p.mises};T.gagne(p.res??null);peindre()},get mises(){return {...m}}}}
 
 /* Le cylindre et sa bille */
-function Cylindre(racine){const N=13,A=360/N,pt=(r,a)=>{a=(a-90)*Math.PI/180;return (r*Math.cos(a)).toFixed(2)+' '+(r*Math.sin(a)).toFixed(2)};
+function Cylindre(racine){const N=CYLINDRE.length,A=360/N,pt=(r,a)=>{a=(a-90)*Math.PI/180;return (r*Math.cos(a)).toFixed(2)+' '+(r*Math.sin(a)).toFixed(2)};
  const part=(r1,r2,a,b)=>`M${pt(r2,a)}A${r2} ${r2} 0 0 1 ${pt(r2,b)}L${pt(r1,b)}A${r1} ${r1} 0 0 0 ${pt(r1,a)}Z`,F={rouge:'url(#rR)',noir:'url(#rN)',zero:'url(#rZ)'};
  racine.innerHTML=`<svg viewBox="-100 -100 200 200" aria-hidden="true"><defs>
 <linearGradient id="rO" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset=".28" stop-color="#ffc22e"/><stop offset=".55" stop-color="#a85d0a"/><stop offset=".78" stop-color="#ffd65a"/><stop offset="1" stop-color="#8d4a06"/></linearGradient>
