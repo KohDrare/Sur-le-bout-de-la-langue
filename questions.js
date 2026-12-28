@@ -14,15 +14,18 @@ const ikea = (q, f, note) => ({ cat: 'Pokémon ou IKEA ?', q, choix: ['Pokémon'
 // Rapporter la sienne vaut 5 points, celle d'un autre 2 points.
 // L'intro manche-4.mp4 annonce quatre photos : elle est débranchée en attendant d'être refaite.
 // Pareil pour manche-5.mp4, qui annonce une finale à deux : personne n'est éliminé, les trois joueurs restent jusqu'au podium.
+// Un niveau « rire » : il ne faut pas rire. Les trois joueurs et le présentateur ont chacun ce nombre de vies. Le dernier debout gagne ;
+// si c'est le présentateur, tout le monde trempe dans la sauce du niveau.
+const POINTS_RIRE = 5;
 const valeurPhoto = (photo, joueur) => photo === joueur ? 5 : 2;
 const qui = (r, img, cadre, note = '') => ({ cat: 'Qui est-ce ?', q: 'Qui est-ce ?', r, img, cadre, note });
 // intro : la petite vidéo du présentateur, jouée après la bouchée. Sans fichier, la manche démarre directement.
 const NIVEAUX = [
-  { nom: 'Tiède', bouchee: 'Sauce douce', titre: 'Les questions bêtes', intro: 'manche-1.mp4' },
-  { nom: 'Ça chauffe', bouchee: 'Sauce piquante', manche: 'Pokémon ou IKEA ?', rafale: true, intro: 'manche-2.mp4' },
-  { nom: 'Ça monte', bouchee: 'Piquant et pointe de wasabi', manche: 'Qui est-ce ?', portraits: true, intro: 'manche-3.mp4' },
-  { nom: 'Au secours', bouchee: 'Sauce forte et wasabi', manche: 'La chasse aux photos', chasse: 3 },
-  { nom: 'En feu', bouchee: 'Tout en même temps', titre: 'La dernière manche' },
+  { nom: 'Tiède', bouchee: 'Sauce samouraï', titre: 'Les questions bêtes', intro: 'manche-1.mp4' },
+  { nom: 'Ça chauffe', bouchee: 'Sriracha extra piquante', manche: 'Pokémon ou IKEA ?', rafale: true, intro: 'manche-2.mp4' },
+  { nom: 'Ça monte', bouchee: 'Sriracha, double dose', manche: 'Qui est-ce ?', portraits: true, intro: 'manche-3.mp4' },
+  { nom: 'Au secours', bouchee: 'Tabasco Scorpion, quelques gouttes', manche: 'La chasse aux photos', chasse: 3 },
+  { nom: 'En feu', bouchee: 'Toutes les sauces en même temps', manche: 'Interdit de rire', rire: 2 },
 ];
 const QUESTIONS = [
   [
@@ -58,10 +61,6 @@ const QUESTIONS = [
     { cat: 'La chasse aux photos', q: 'Ta photo : 5 points. Celle d’un autre : 2 points.', r: '' },
   ],
   [
-    { cat: 'Culture du vide', q: '', r: '', note: '' }, // place libre : sautée à l'antenne
-    { cat: 'Culture du vide', q: 'Dans quelle ville Emmanuel Macron a-t-il lâché son « For sure », lunettes de soleil sur le nez ?', r: 'Davos' },
-    { cat: 'Dossier', q: 'Qui de vous trois mourrait le premier dans un film d’horreur ?', r: 'La table vote', note: 'Le désigné reprend une bouchée.' },
-    { cat: 'Dossier', q: 'Qui de vous trois va pleurer le premier ?', r: 'La table vote', note: 'Le désigné reprend une bouchée.' },
-    { cat: 'Culture générale', q: 'Quel est le plus petit os du corps humain ?', r: 'L’étrier', note: 'Il est dans l’oreille, environ 3 millimètres.' },
+    { cat: 'Interdit de rire', q: 'Reste de marbre. Le dernier debout gagne.', r: '' },
   ],
 ];

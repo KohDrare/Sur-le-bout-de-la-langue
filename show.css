@@ -139,3 +139,10 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}[h
 #intro{position:absolute;inset:0;z-index:4;background:#120204}#filmM{display:block;width:100%;height:100%;object-fit:cover}
 #iTitre{position:absolute;left:6cqw;bottom:7cqh;border-radius:99cqh}#iTitre p{padding:1.6cqh 5cqh 1.9cqh}#iTitre small{display:block;font-size:min(3.4cqh,2.6cqw);color:#ffd98a}#iTitre span{font:400 min(6.6cqh,4.6cqw)/1 var(--titre);color:var(--jaune)}
 #iTitre.va{animation:ouvre .6s .25s cubic-bezier(.2,.9,.2,1) both}
+
+/* Interdit de rire */
+.carteP.rire{width:min(calc(50cqh*2/3),21.5cqw)}.carteP.rire .seul{height:50%;top:9%}.vies{position:absolute;left:0;right:0;bottom:8.6cqh;display:flex;justify-content:center;gap:.8cqh}.carteP .vies img{position:static;height:9.5cqh;filter:drop-shadow(0 .4cqh .8cqh #000c)}.carteP .vies img.perdue{filter:grayscale(1) brightness(.35);opacity:.6}
+.carteP.rire:not(.vue) img{filter:grayscale(1) brightness(.4)}.carteP.rire.vue b{background:#1c0205e0;color:var(--jaune);font:400 min(3.3cqh,1.9cqw)/1.05 var(--titre);white-space:nowrap}.carteP.rire.va b{background:linear-gradient(#ffe58a,#ffbe2a);color:#4a060b}
+.carteP.touche{animation:secoue .6s}@keyframes secoue{20%,60%{transform:translateX(-1.4cqh) rotate(-2deg)}40%,80%{transform:translateX(1.4cqh) rotate(2deg)}}
+#cartes.arret .carteP{box-shadow:0 0 6cqh #ff2a36;animation:alerte .5s infinite alternate}@keyframes alerte{to{box-shadow:0 0 2cqh #ff2a36}}
+@media (prefers-reduced-motion:reduce){.carteP{animation:none!important}}

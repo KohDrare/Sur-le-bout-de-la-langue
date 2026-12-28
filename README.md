@@ -41,6 +41,10 @@ Le clavier du PC marche toujours : `Espace` la suite, `1` `2` `3` buzzer, `V` bo
 
 Un niveau marqué `rafale` dans `questions.js` se joue sans buzzer : chaque joueur choisit entre deux boutons sur son téléphone, puis l'image s'affiche avec la réponse. Une bonne réponse vaut 1 point, une mauvaise une bouchée. Le niveau 2 est « Pokémon ou IKEA ? », en 10 noms. Au clavier : `1` `2` `3` votent le premier choix, `4` `5` `6` le second. Les images viennent de PokeAPI et d'ikea.com, il faut donc Internet sur le PC.
 
+### Interdit de rire
+
+Un niveau marqué `rire` se joue à quatre : les trois joueurs et le présentateur, avec ce nombre de vies chacun. Si quelqu'un rit, n'importe quel joueur buzze, même déjà sorti : tout s'arrête. Le présentateur touche sur sa régie le nom de celui qui a ri, ou « Fausse alerte ». Le dernier debout gagne 5 points (`POINTS_RIRE`). Si c'est le présentateur, tout le monde trempe dans la sauce du niveau. Au clavier : `1` `2` `3` pour les joueurs, `4` pour le présentateur.
+
 ### La chasse aux photos
 
 Un niveau marqué `chasse` se joue debout. Avant la soirée, le présentateur imprime et cache la photo de chaque joueur. Rapporter sa propre photo vaut 5 points, celle d'un autre 2 points, et chacun peut en prendre autant qu'il veut. Le présentateur touche la photo sur sa régie, puis le nom de celui qui la rapporte. À la fin, ceux qui n'ont rien rapporté reprennent une bouchée. Au clavier : `1` `2` `3` donnent la prochaine photo au joueur.
