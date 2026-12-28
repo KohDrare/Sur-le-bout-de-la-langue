@@ -126,6 +126,11 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}[h
 #photo.glisse>div,#photo.glisse #photoI{transition:width .9s,height .9s,left .9s,top .9s;transition-timing-function:cubic-bezier(.3,1.2,.4,1)}
 .devoile #qBande,.devoile .lignes{display:none}
 
+#photos{position:absolute;left:50%;top:3cqh;translate:-50% 0;display:flex;gap:2cqw;z-index:1}
+#photos figure{margin:0;width:min(33cqh,28cqw);height:min(37.5cqh,32cqw);border-radius:3cqh;padding:.6cqh;animation:tombe .6s cubic-bezier(.2,1.3,.4,1) both}
+#photos figure>div{height:100%;box-sizing:border-box;border-radius:2.5cqh;background:#120204;overflow:hidden;display:flex;flex-direction:column}
+#photos img{flex:1;min-height:0;width:100%;object-fit:cover;object-position:50% 100%}
+#photos figcaption{padding:1cqh .5cqw;text-align:center;font:400 min(2.5cqh,1.9cqw)/1.1 'Bowlby One',sans-serif;color:#ffd23f;white-space:nowrap}
 /* La chasse aux photos */
 #cartes{position:absolute;left:4cqw;right:4cqw;top:4cqh;height:50cqh;display:flex;justify-content:center;gap:2cqw}
 .carteP{height:100%;width:calc(50cqh*2/3);border-radius:3cqh;padding:.7cqh}.carteP>div{position:relative;overflow:hidden;border-radius:2.4cqh;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#a5131d,#3a070c)}

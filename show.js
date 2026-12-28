@@ -96,7 +96,7 @@ function dessiner(){
   txt('bandeau',Q.q.replace(/ ([?!:»])/g,'\u00a0$1').replace(/« /g,'«\u00a0'));if(vueQ!==cle){vueQ=cle;anime($('qBande'),'va')}
   const cl=cle+fini+Q.r+ch;if(barres!==cl){barres=cl;$('choix').className=ch.length?'deux'+(ch.length>2?' quatre':'')+(NIVEAUX[E.niv].rafale?' duel':''):'une';$('choix').replaceChildren(...(ch.length?ch.map((c,i)=>barre(c,NIVEAUX[E.niv].rafale?'':'ABCD'[i],fini?(c===Q.r?'bon':'non'):'')):fini&&Q.r?[barre(Q.r,'','bon')]:[]))}
   txt('info',[E.info,fini&&Q.note].filter(Boolean).join(' · '));scores();chrono();ajuster();
-  $('question').classList.toggle('devoile',!!Q.cadre&&fini);if(N.rire)visages();else cartes(N.chasse);departs();if(Q.cadre)return portrait(Q,fini,cle),realiser();
+  galerie(fini&&Q.imgs||[],cle);$('question').classList.toggle('devoile',!!Q.cadre&&fini);if(N.rire)visages();else cartes(N.chasse);departs();if(Q.cadre)return portrait(Q,fini,cle),realiser();
   const ph=$('photo'),im=fini&&Q.img||'';if(ph.classList.contains('cadre')){ph.className='or';$('photoI').style='';$('photoI').parentNode.style='';ph.hidden=true;ph.dataset.src=''}if((ph.dataset.src||'')!==im){ph.dataset.src=im;ph.hidden=true;if(im){const v=$('photoI');v.onload=()=>{if(ph.dataset.src===im){ph.hidden=false;anime(ph,'va')}};v.onerror=()=>ph.hidden=true;v.alt=Q.q;v.src=im}}}
  else{vueQ='';departs()}
  if(E.scene==='sortie')dessineSortie();
@@ -193,7 +193,11 @@ const retenir=()=>{pile.push(JSON.stringify(E));if(pile.length>60)pile.shift()};
 const stop=()=>{clearInterval(tic);clearTimeout(tic);tic=0};
 function tourner(){stop();E.etape='chrono';tic=setInterval(()=>{E.reste--;if(E.reste<=0){stop();E.reste=0;joue('gong');E.info='Temps écoulé ! Tout le monde reprend une bouchée.';E.etape='temps'}else joue('tic',E.reste<=5);montrer()},1000)}
 const reserve={};
-function niveau(n){stop();preparerIntro(n);for(const q of QUESTIONS[n])if(q.img&&!reserve[q.img]){const i=reserve[q.img]=new Image();i.src=q.img}E={...E,scene:'niveau',niv:n,qi:0,buzz:-1,rates:[],info:''};joue('niveau',n);compte=6;compter();montrer()}
+// Plusieurs images avec la réponse, une par une. Une image qui ne charge pas disparaît, les autres restent.
+const precharger=n=>{for(const q of QUESTIONS[n])for(const u of [q.img,...(q.imgs||[]).map(x=>x[1])])if(u&&!reserve[u])(reserve[u]=new Image()).src=u};
+let vuPhotos='';
+function galerie(l,cle){const c=l.length?cle:'';if(vuPhotos===c)return;vuPhotos=c;const g=$('photos');g.hidden=!l.length;g.replaceChildren(...l.map(([nom,src],i)=>{const f=el('figure','or'),d=el('div'),v=new Image();f.style.animationDelay=i*.45+'s';v.alt=nom;v.onerror=()=>f.remove();v.src=src;d.append(v,el('figcaption','',nom));f.append(d);return f}))}
+function niveau(n){stop();preparerIntro(n);precharger(n);E={...E,scene:'niveau',niv:n,qi:0,buzz:-1,rates:[],info:''};joue('niveau',n);compte=6;compter();montrer()}
 function compter(){stop();tic=setInterval(()=>{compte--;if(compte<=0){stop();joue('croque')}else if(compte<=3)joue('tic',true);montrer()},1000)}
 function poser(i){stop();E={...E,scene:'question',qi:i,etape:'lue',reste:20,buzz:-1,rates:[],info:'',votes:[null,null,null],justes:[]};joue('question');
  if(rafale()){E.etape='vote';E.reste=TEMPSR;E.info='Réponds sur ton téléphone';minuter()}else if(NIVEAUX[E.niv].portraits)tourner();else if(NIVEAUX[E.niv].chasse){E.trouve=[];E.duree=0;E.info='Rapporte tes photos au présentateur';partir()}else if(NIVEAUX[E.niv].rire){E.vies=Array(4).fill(NIVEAUX[E.niv].rire);E.arret=E.alerte=-1;E.duree=0;E.info='Quelqu’un rit ? Buzze !';partir()}montrer()}
@@ -312,5 +316,5 @@ addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.repeat)retur
  if(m&&m[1]<5&&!arme&&!E.roue&&!filme&&enRire()){e.preventDefault();return aRi(m[1]-1)}
  if(n&&!arme&&!E.roue&&!filme&&E.scene==='question'&&E.etape==='chasse'){e.preventDefault();return trouver(Array.from({length:NIVEAUX[E.niv].chasse},(_,i)=>E.trouve[i]??null).indexOf(null),n[1]-1)}
  if(n){e.preventDefault();return enFilm()?0:viser(n[1]-1)}const f={' ':suite,v:()=>juger(true),b:()=>juger(true,true),x:()=>juger(false),l:()=>arme='lait','+':()=>arme='plus',r:ouvrirRoue,z:annuler,f:plein,s:couper,h:()=>{montreHote=!montreHote;if(E.scene==='titre')salon()}}[k];if(f){e.preventDefault();document.activeElement?.blur?.();if(!enFilm()||[suite,plein,couper].includes(f)||intro&&f===annuler)f()}});
-if(E.roue)E.roue=null;E.out=-1;if(E.scene==='sortie')E.scene='podium';if(E.etape==='chrono')E.etape='lue';for(const q of QUESTIONS[E.niv])if(q.img)(reserve[q.img]=new Image()).src=q.img;[0,1,2].forEach(i=>(reserve[photoDe(i)]=new Image()).src=photoDe(i));for(const z of ['corps','main','tete','visage'])(reserve[z]=new Image()).src=`img/perso-presentateur-${z}.webp`;txt('lancer',reste?'Nouvelle émission':'Allumer le plateau');$('reprise').hidden=!reste;txt('repriseOu',E.scene==='titre'?'Au salon':E.scene==='podium'?'Au podium':`Manche ${E.niv+1}, scores ${E.scores.join(' · ')}`);montrer();
+if(E.roue)E.roue=null;E.out=-1;if(E.scene==='sortie')E.scene='podium';if(E.etape==='chrono')E.etape='lue';precharger(E.niv);[0,1,2].forEach(i=>(reserve[photoDe(i)]=new Image()).src=photoDe(i));for(const z of ['corps','main','tete','visage'])(reserve[z]=new Image()).src=`img/perso-presentateur-${z}.webp`;txt('lancer',reste?'Nouvelle émission':'Allumer le plateau');$('reprise').hidden=!reste;txt('repriseOu',E.scene==='titre'?'Au salon':E.scene==='podium'?'Au podium':`Manche ${E.niv+1}, scores ${E.scores.join(' · ')}`);montrer();
 }
