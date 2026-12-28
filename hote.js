@@ -16,7 +16,7 @@ function peindre(){$('vide').hidden=true;$('regie').hidden=false;const q=S.scene
  txt('ou',S.scene==='titre'?'Salon':S.scene==='podium'?'Podium':S.scene==='sortie'?'Élimination':`Niveau ${S.niv+1}, ${NIVEAUX[S.niv].nom}`+(q?` · ${S.num}/${S.total}`:''));
  txt('cat',Q?.cat);txt('rep',Q&&'Réponse : '+Q.r);txt('note',Q?.note);$('choix').replaceChildren(...(Q?.choix||[]).map((c,i)=>el('li','','AB'[i]+'. '+c)));
  const la=S.ids.filter(x=>x).length;
- txt('q',Q?Q.q:S.scene==='titre'?(S.part?'Le générique tourne':!S.allume?'Clique sur « Allumer le plateau » sur le PC':la===3?'Tout le monde est là':`${la} joueur${la>1?'s':''} sur 3. Ils scannent le QR sur la télé.`):S.scene==='niveau'?`Bouchée : ${NIVEAUX[S.niv].bouchee}`:S.scene==='sortie'?(S.out<0?'Égalité en bas du classement. Pose une question de rattrapage et choisis qui sort.':`${S.noms[S.out]} est éliminé et prépare la dernière bouchée.`):'La partie est finie');
+ txt('q',Q?Q.q:S.scene==='titre'?(S.film?'La bande-annonce passe':S.part?'Le générique tourne':!S.allume?'Clique sur « Allumer le plateau » sur le PC':la===3?'Tout le monde est là':`${la} joueur${la>1?'s':''} sur 3. Ils scannent le QR sur la télé.`):S.scene==='niveau'?`Bouchée : ${NIVEAUX[S.niv].bouchee}`:S.scene==='sortie'?(S.out<0?'Égalité en bas du classement. Pose une question de rattrapage et choisis qui sort.':`${S.noms[S.out]} est éliminé et prépare la dernière bouchée.`):'La partie est finie');
  const A=$('action');A.replaceChildren();
  if(q&&S.etape==='buzz'){const d=el('div','deux');d.append(bt('gros','Bon',()=>ordre('bon')),bt('gros faux','Faux',()=>ordre('faux')));A.append(el('h2','',S.noms[S.buzz]+' a buzzé'),d,bt('offre','Bon, mais il offre une bouchée',()=>ordre('offre')))}
  else if(S.ex.length)A.append(...S.ex.map(i=>bt('gros',S.noms[i]+' est éliminé',()=>ordre('sortir',{i}))));
@@ -26,7 +26,7 @@ function peindre(){$('vide').hidden=true;$('regie').hidden=false;const q=S.scene
   b.append(el('small','',!S.ids[i]?'sans téléphone':S.ligne[i]?(S.rates.includes(i)?'a raté celle-ci':'connecté'):'déconnecté'));
   const c=(x,k,dd,l)=>{const z=bt(k,x,()=>ordre('points',{i,d:dd}));z.setAttribute('aria-label',l+' '+n);return z};d.append(b,c('Lait','c l',-2,'Lait, 2 points en moins pour'),c('−','c',-1,'Un point en moins pour'),el('b','',S.scores[i]),c('+','c',1,'Un point en plus pour'));return d}));
  const an=bt('plat','Annuler',()=>ordre('annuler'));an.disabled=!S.annule;
- $('outils').replaceChildren(an,bt('plat',S.muet?'Son coupé':'Son',()=>ordre('son')),bt('plat','Plus',()=>menu('Plus',[['Modifier les questions',()=>{veutEditer=true;ordre('questions')}],['Aller à un niveau',()=>menu('Aller à un niveau',NIVEAUX.map((x,n)=>[`${n+1}. ${x.nom}`,()=>ordre('niveau',{n})]))],['Recommencer la partie à zéro',()=>menu('Tout remettre à zéro ?',[['Oui, on recommence',()=>ordre('nouvelle'),'gros']])]])));
+ $('outils').replaceChildren(an,bt('plat',S.muet?'Son coupé':'Son',()=>ordre('son')),bt('plat','Plus',()=>menu('Plus',[...(S.scene==='titre'&&!S.part&&S.allume?[['Lancer sans la bande-annonce',()=>ordre('sansfilm')]]:[]),['Modifier les questions',()=>{veutEditer=true;ordre('questions')}],['Aller à un niveau',()=>menu('Aller à un niveau',NIVEAUX.map((x,n)=>[`${n+1}. ${x.nom}`,()=>ordre('niveau',{n})]))],['Recommencer la partie à zéro',()=>menu('Tout remettre à zéro ?',[['Oui, on recommence',()=>ordre('nouvelle'),'gros']])]])));
  txt('suivante',S.suivante&&'Ensuite : '+S.suivante)}
 
 /* les questions, modifiables depuis le canapé */

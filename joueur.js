@@ -5,6 +5,9 @@ M.id||=alea(12);const garde=()=>{try{localStorage.setItem(CLE,JSON.stringify(M))
 const propre=s=>s.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5),lien=propre(location.hash.slice(1).split('.')[0]);
 let R=null,S=null,moi=-1,ecart=0,rtt=1e9,place,dernier=0,avant='',A,tv=0;
 $('nom').value=M.nom||'';$('code').value=lien||M.code||'';$('lCode').hidden=lien.length===5;
+/* chacun prend son personnage : il décide du pupitre et de l'animation du buzz */
+const qui=()=>[...$('qui').querySelectorAll('button')].forEach((b,i)=>b.setAttribute('aria-pressed',M.perso===i));
+PERSOS.forEach((p,i)=>{const b=document.createElement('button'),im=new Image(),t=document.createElement('span');b.type='button';im.src=`img/perso-${p.id}-visage.webp`;im.alt='';t.textContent=p.nom;b.append(im,t);b.onclick=()=>{const v=$('nom').value.trim();M.perso=i;if(!v||PERSOS.some(q=>q.nom===v))$('nom').value=p.nom;qui()};$('qui').append(b)});qui();
 const mot=t=>$('mot').textContent=t;
 
 /* petits retours : vibration et son dans le téléphone */
@@ -13,12 +16,12 @@ const bip=(f,d=.12,v=.25)=>{try{const o=A.createOscillator(),g=A.createGain();o.
 const veille=()=>navigator.wakeLock?.request('screen').catch(()=>{});
 const flash=()=>{app.classList.remove('flash');app.offsetWidth;app.classList.add('flash')};
 
-async function entrer(p){place=p;M.nom=$('nom').value.trim();M.code=lien||propre($('code').value);if(!M.nom||M.code.length!==5)return mot('Il faut ton nom et les 5 caractères du code.');garde();mot('Je cherche la partie…');$('reprendre').replaceChildren();
+async function entrer(p){place=p;M.nom=$('nom').value.trim();M.code=lien||propre($('code').value);if(!Number.isInteger(M.perso))return mot('Choisis ton personnage.');if(!M.nom||M.code.length!==5)return mot('Il faut ton nom et les 5 caractères du code.');garde();mot('Je cherche la partie…');$('reprendre').replaceChildren();
  try{A||=new (window.AudioContext||webkitAudioContext)();A.resume()}catch{}veille();
  if(R&&R.code!==M.code){R.fin();R=null}
  if(!R){const code=M.code;R=await Reseau({code,canaux:['jeu>tous'],recu,etat:n=>{$('reseau').hidden=n>0;if(n)salut()}});R.code=code}
  salut();setTimeout(()=>{if(moi<0&&!$('reprendre').children.length)mot('Pas de réponse. Vérifie le code et que la télé est allumée.')},7000)}
-const salut=()=>{if(!R||!M.nom)return;R.sur('jeu>tv',{t:'rejoindre',id:M.id,nom:M.nom,place});heure()};
+const salut=()=>{if(!R||!M.nom)return;R.sur('jeu>tv',{t:'rejoindre',id:M.id,nom:M.nom,perso:M.perso,place});heure()};
 const heure=()=>R?.dire('jeu>tv',{t:'heure',id:M.id,a:Date.now()});
 setInterval(()=>{if(moi>=0)heure();if(R&&tv)$('reseau').hidden=Date.now()-tv<13000},4000);
 
@@ -56,5 +59,5 @@ $('secoue').onclick=async()=>{if(secoue){secoue=false;removeEventListener('devic
 $('partir').onclick=()=>{if($('partir').textContent==='Quitter'){$('partir').textContent='Sûr ?';setTimeout(()=>$('partir').textContent='Quitter',2500);return}R.sur('jeu>tv',{t:'partir',id:M.id});$('partir').textContent='Quitter'};
 $('form').onsubmit=e=>{e.preventDefault();document.activeElement?.blur();entrer()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&moi>=0){veille();salut()}});
-if(M.nom&&M.code&&M.code===lien)entrer();
+if(M.nom&&Number.isInteger(M.perso)&&M.code&&M.code===lien)entrer();
 }
