@@ -176,16 +176,16 @@ function qr(t){if(qrVu===t)return;qrVu=t;const q=qrcode(0,'M');q.addData(t);q.ma
 function salon(){const h=!hoteVu||montreHote,t=$('titre');t.classList.toggle('eteint',!allume);if(!tic)t.classList.remove('part');qr(h?adresse.hote():adresse.joueur());$('carte').className=h?'or hote':'or';
  txt('carteT',h?'Présentateur, scanne ici':'Scanne pour jouer');txt('carteS',h?'Ton téléphone, ta régie':'Ton téléphone, ton buzzer');$('code').hidden=h;txt('code',code);
  $('places').replaceChildren(...places.map((p,i)=>{const d=el('div','j'+(p?' la':'')+(p&&!enLigne(i)?' rate':''));d.append(visage(i),el('span','',p?p.nom:PERSOS[i].nom),el('b','',p?'✓':'?'));return d}))}
-const vuA=[0,0,0];let hoteA=0;const enLigne=i=>!!places[i]&&Date.now()-vuA[i]<14000;
+const vuA=[0,0,0],verA=[0,0,0];let hoteA=0;const enLigne=i=>!!places[i]&&Date.now()-vuA[i]<14000;
 
 /* ---- Ce que voient les téléphones */
 let R=null;
 const libelle=()=>E.roue?{mises:'Rien ne va plus, on lance',tourne:'Ça tourne…',resultat:'Reprendre l’émission'}[E.roue.phase]:E.scene==='titre'?(filme?'Passer la bande-annonce':tic?'Passer le générique':'Lancer l’émission'):E.scene==='niveau'?(compte>0?'Croquer maintenant':'Première question'):E.scene==='sortie'?'Lancer la finale':E.scene==='question'?{lue:'Lancer le chrono',chrono:'Montrer la réponse',vote:'Montrer la réponse',temps:'Montrer la réponse',reponse:E.qi+1<qs(E.niv).length?'Question suivante':E.niv===3?'Annoncer l’éliminé':E.niv<4?'Niveau suivant':'Voir le podium'}[E.etape]||'':'';
 const moment=()=>[E.roue?E.roue.num+E.roue.phase:'',E.scene,E.niv,E.qi,E.etape,E.buzz,tic&&E.scene==='titre'?1:0,filme?1:0,E.scene==='niveau'&&compte>0?1:0].join();
-function diffuser(){if(!R)return;const c={scene:E.scene,niv:E.niv,etape:E.etape,buzz:E.buzz,rates:E.rates,scores:E.scores,out:E.out,noms,ids:places.map(p=>p?.id||''),part:E.scene==='titre'&&(!!tic||filme),film:filme,compte:E.scene==='niveau'?compte:0,raf:rafale()?{cle:E.niv+'-'+E.qi,choix:qs(E.niv)[E.qi]?.choix,a:E.votes.map(v=>v!==null),justes:E.justes}:null,roue:E.roue?{...E.roue,seq:undefined,res:E.roue.phase==='resultat'?E.roue.res:null}:null,h:Date.now()};
+function diffuser(){if(!R)return;const c={v:VERSION,scene:E.scene,niv:E.niv,etape:E.etape,buzz:E.buzz,rates:E.rates,scores:E.scores,out:E.out,noms,ids:places.map(p=>p?.id||''),part:E.scene==='titre'&&(!!tic||filme),film:filme,compte:E.scene==='niveau'?compte:0,raf:rafale()?{cle:E.niv+'-'+E.qi,choix:qs(E.niv)[E.qi]?.choix,a:E.votes.map(v=>v!==null),justes:E.justes}:null,roue:E.roue?{...E.roue,seq:undefined,res:E.roue.phase==='resultat'?E.roue.res:null}:null,h:Date.now()};
  const Q=E.scene==='question'?qs(E.niv)[E.qi]:null,s=E.scene==='question'?qs(E.niv)[E.qi+1]:E.scene==='niveau'?qs(E.niv)[0]:null,m=Math.min(...E.scores);
  R.dire('jeu>tous',{t:'etat',...c});
- R.dire('hote>tous',{t:'etat',...c,Q,suivante:s?.q||'',reste:E.reste,info:E.info,peutRoue:peutRoue(),num:E.qi+1,total:qs(E.niv).length,suite:libelle(),moment:moment(),muet,allume,ligne:places.map((_,i)=>enLigne(i)),annule:pile.length>0,ex:E.scene==='sortie'&&E.out<0?[0,1,2].filter(i=>E.scores[i]===m):[]})}
+ R.dire('hote>tous',{t:'etat',...c,Q,suivante:s?.q||'',reste:E.reste,info:E.info,vieux:places.map((p,i)=>!!p?.id&&enLigne(i)&&verA[i]!==VERSION),num:E.qi+1,total:qs(E.niv).length,suite:libelle(),moment:moment(),muet,allume,ligne:places.map((_,i)=>enLigne(i)),annule:pile.length>0,ex:E.scene==='sortie'&&E.out<0?[0,1,2].filter(i=>E.scores[i]===m):[]})}
 const renommer=()=>{noms=[0,1,2].map(nomDe);montrer()};
 
 /* ---- Les buzz : on attend un court instant et on garde le premier qui a appuyé, pas le premier message arrivé */
@@ -201,7 +201,7 @@ const ORDRES={roue:ouvrirRoue,fermer(o){if(o.moment===moment())fermerRoue()},mis
 function recu(canal,o){
  if(canal==='hote>tv'){const neufH=!hoteVu||Date.now()-hoteA>14000;hoteA=Date.now();if(!hoteVu){hoteVu=true;montreHote=false;montrer()}if(o.t==='coucou'){if(neufH||o.neuf)diffuser();return}if(E.roue&&['bon','offre','faux','buzz','points','vote','sortir','niveau','sansfilm'].includes(o.t))return;ORDRES[o.t]?.(o);return}
  const i=places.findIndex(p=>p&&p.id&&p.id===o.id);
- if(o.t==='heure'){R.dire('jeu>tous',{t:'heure',id:o.id,a:o.a,tv:Date.now()});if(i>=0){const a=enLigne(i);vuA[i]=Date.now();if(!a)montrer()}return}
+ if(o.t==='heure'){R.dire('jeu>tous',{t:'heure',id:o.id,a:o.a,tv:Date.now()});if(i>=0){const a=enLigne(i)&&verA[i]===o.v;vuA[i]=Date.now();verA[i]=o.v;if(!a)montrer()}return}
  if(o.t==='rejoindre'){const n=String(o.nom||'').trim().slice(0,14)||'Mystère';const pr=Number.isInteger(o.perso)&&PERSOS[o.perso]?o.perso:-1;let k=i;if(pr>=0&&pr!==i&&(!places[pr]?.id||i<0&&!enLigne(pr))){if(i>=0)places[i]=null;k=pr}if(k<0&&Number.isInteger(o.place)&&places[o.place]&&!enLigne(o.place))k=o.place;if(k<0)k=places.findIndex(p=>!p||!p.id&&p.nom===n);if(k<0)k=places.findIndex(p=>!p?.id);
   if(k<0){R.dire('jeu>tous',{t:'plein',id:o.id,libres:places.map((p,j)=>enLigne(j)?null:p.nom)});return}
   const nouveau=!places[k];places[k]={id:o.id,nom:n};vuA[k]=Date.now();if(nouveau&&allume&&E.scene==='titre'){joue('revele');PLATEAU.joie(.5)}renommer();return}

@@ -44,3 +44,7 @@ Un niveau marqué `rafale` dans `questions.js` se joue sans buzzer : chaque joue
 Aucun serveur à installer. Les pages s'échangent des messages par des relais MQTT publics, plusieurs en même temps, et chiffrés avec le code de la partie (`reseau.js`).
 
 Bibliothèques : [MQTT.js](https://github.com/mqttjs/MQTT.js) et [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator), licence MIT. Polices : Nunito et Bowlby One, licence OFL.
+
+## À chaque mise à jour du site
+
+Augmenter `VERSION` dans `roue.js` et tous les `?v=` dans `index.html`, `hote.html` et `joueur.html`. Sans ça, un téléphone ou le PC peut garder une vieille page.

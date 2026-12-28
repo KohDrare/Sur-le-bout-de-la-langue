@@ -22,13 +22,13 @@ async function entrer(p){place=p;M.nom=$('nom').value.trim();M.code=lien||propre
  if(!R){const code=M.code;R=await Reseau({code,canaux:['jeu>tous'],recu,etat:n=>{$('reseau').hidden=n>0;if(n)salut()}});R.code=code}
  salut();setTimeout(()=>{if(moi<0&&!$('reprendre').children.length)mot('Pas de réponse. Vérifie le code et que la télé est allumée.')},7000)}
 const salut=()=>{if(!R||!M.nom)return;R.sur('jeu>tv',{t:'rejoindre',id:M.id,nom:M.nom,perso:M.perso,place});heure()};
-const heure=()=>R?.dire('jeu>tv',{t:'heure',id:M.id,a:Date.now()});
+const heure=()=>R?.dire('jeu>tv',{t:'heure',v:VERSION,id:M.id,a:Date.now()});
 setInterval(()=>{if(moi>=0)heure();if(R&&tv)$('reseau').hidden=Date.now()-tv<13000},4000);
 
 function recu(_,o){tv=Date.now();
  if(o.t==='heure'){if(o.id!==M.id)return;const n=Date.now(),d=n-o.a;if(d<rtt*1.2){rtt=Math.min(rtt,d);ecart=o.tv-(o.a+d/2)}return}
  if(o.t==='plein'&&o.id===M.id){mot('Les 3 places sont prises.');$('reprendre').replaceChildren(...o.libres.map((n,i)=>{if(!n)return '';const b=document.createElement('button');b.textContent='Reprendre la place de '+n;b.onclick=()=>entrer(i);return b}));return}
- if(o.t!=='etat'||S&&o.h<S.h)return;S=o;const etais=moi;moi=o.ids.indexOf(M.id);if(moi<0&&etais>=0){mot('Tu n’es plus dans la partie.');$('entree').hidden=false;$('jeu').hidden=true;return}if(moi>=0){place=undefined;peindre()}}
+ if(o.t!=='etat'||S&&o.h<S.h)return;S=o;aJour(o.v);const etais=moi;moi=o.ids.indexOf(M.id);if(moi<0&&etais>=0){mot('Tu n’es plus dans la partie.');$('entree').hidden=false;$('jeu').hidden=true;return}if(moi>=0){place=undefined;peindre()}}
 
 /* la roue : le buzzer laisse la place au tapis */
 let phase='',envoi=0,nMise=0;
