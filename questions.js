@@ -20,7 +20,7 @@ const QUESTIONS = [
     { cat: 'Culture du vide', q: 'Quelle banque a envoyé le message « Test Cédric », et fait paniquer Internet ?', choix: ['Crédit Agricole', 'Boursorama'], r: 'Crédit Agricole' },
     { cat: 'Dossier', q: 'Qui de vous trois met le plus de temps à répondre à un message ?', r: 'La table vote', note: 'Le désigné reprend une bouchée.' },
     { cat: 'Culture du vide', q: 'Qu’est-ce qui coûte le plus cher ?', choix: ['Une Galaxie sur TikTok', '800 V-Bucks'], r: 'Une Galaxie sur TikTok', note: 'Entre 11 et 15 euros, contre 8,99 euros.' },
-    { cat: 'Brainrot', q: 'Il est 4 heures du matin. On t’a appelé trois fois, tu n’as pas répondu. On frappe. C’est en bois, et ce n’est pas la porte. Qui est là ?', r: 'Tung Tung Tung Sahur' },
+    { cat: 'Brainrot', q: 'Mon premier est mon deuxième. Mon deuxième est mon troisième. Mon troisième est mon premier. Mon quatrième n’a rien demandé. Mon tout a une batte en bois.', r: 'Tung Tung Tung Sahur' },
   ],
   [
     ikea('TROFAST', 'trofast-bureau-avec-boites-de-rangement-pin-teinte-blanc-clair-blanc-bleu-clair__1458108_pe992890', 'Un rangement pour enfants.'),
