@@ -30,7 +30,24 @@ function recu(_,o){tv=Date.now();
  if(o.t==='plein'&&o.id===M.id){mot('Les 3 places sont prises.');$('reprendre').replaceChildren(...o.libres.map((n,i)=>{if(!n)return '';const b=document.createElement('button');b.textContent='Reprendre la place de '+n;b.onclick=()=>entrer(i);return b}));return}
  if(o.t!=='etat'||S&&o.h<S.h)return;S=o;const etais=moi;moi=o.ids.indexOf(M.id);if(moi<0&&etais>=0){mot('Tu n’es plus dans la partie.');$('entree').hidden=false;$('jeu').hidden=true;return}if(moi>=0){place=undefined;peindre()}}
 
-function peindre(){$('entree').hidden=true;$('jeu').hidden=false;$('moi').textContent=S.noms[moi];$('pts').textContent=S.scores[moi];
+/* la roue : le buzzer laisse la place au tapis */
+let phase='',envoi=0,nMise=0;
+const envoyer=()=>{envoi=Date.now();nMise=Math.max(nMise+1,envoi);if(S?.roue&&R)R.sur('jeu>tv',{t:'mise',id:M.id,num:S.roue.num,n:nMise,mises:panneau.mises})};
+let groupe=0;const panneau=Panneau($('casino'),()=>{envoi=Date.now();clearTimeout(groupe);groupe=setTimeout(envoyer,120);bip(1500,.05,.12)});
+const pareil=(a,b)=>{const k=Object.keys(a);return k.length===Object.keys(b).length&&k.every(x=>a[x]===b[x])};
+function peindreRoue(){const r=S.roue,out=S.out===moi,p=r.num+r.phase,neuf=p!==phase,b=r.bilan?.[moi],o={i:moi,ouvert:r.phase==='mises'&&!out,res:r.res};phase=p;
+ $('casino').classList.toggle('sorti',out);
+ if(r.phase!=='resultat'){o.max=bourse(S.scores[moi],out);o.sec=!out&&S.scores[moi]<=0}
+ if(neuf){if(r.phase==='mises')clearTimeout(groupe);o.mises=r.mises[moi]}
+ else if(r.phase==='mises'&&Date.now()-envoi>2500&&!pareil(panneau.mises,r.mises[moi]))envoyer();
+ panneau.maj(o);let t=r.phase==='mises'?'Faites vos jeux':'Rien ne va plus';
+ if(b)t=b.d>0?'+'+pts(b.d)+'\u00a0!':b.d<0?'−'+pts(-b.d):b.mise&&!b.croque?'Tu rends ta mise':b.croque?'Croque !':'Tu n’as rien misé';
+ if(b&&b.croque&&b.d)t+=' Et tu croques.';if(out)t=r.phase==='mises'?'Éliminé. Regarde-les tout perdre.':'Regarde la télé';
+ $('dit').textContent=t;app.className='joueur joue '+(b?.d>0?'main':'');avant='';
+ if(neuf){if(r.phase==='mises'){vibre([60,40,60]);flash()}else if(b?.d>0){vibre([80,50,160]);bip(880,.25);flash()}else if(b&&(b.d<0||b.croque)){vibre(400);bip(130,.4)}}}
+function peindre(){$('casino').hidden=!S.roue;$('buzzer').hidden=!!S.roue;document.querySelector('#jeu footer').hidden=!!S.roue;
+ if(S.roue){$('entree').hidden=true;$('jeu').hidden=false;$('moi').textContent=S.noms[moi];$('pts').textContent=S.scores[moi];return peindreRoue()}phase='';
+ $('entree').hidden=true;$('jeu').hidden=false;$('moi').textContent=S.noms[moi];$('pts').textContent=S.scores[moi];
  const q=S.scene==='question',ouvert=q&&['lue','chrono'].includes(S.etape)&&!S.rates.includes(moi)&&S.out!==moi;let c='attend',t='Regarde la télé';
  if(S.scene==='titre'){c=S.part?'attend':'pret';t=S.part?'Ça commence !':'Teste ton buzzer'}
  else if(S.out===moi&&S.scene!=='podium')t='Éliminé. Prépare leur bouchée !';
@@ -45,11 +62,11 @@ function peindre(){$('entree').hidden=true;$('jeu').hidden=false;$('moi').textCo
  $('dit').textContent=t;app.className='joueur '+c;
  const n=c+t;if(n!==avant){if(c==='main'){vibre([80,50,160]);bip(880,.25);flash()}else if(t.startsWith('Raté')){vibre(400);bip(130,.4)}else if(t==='Buzze !'&&!avant.includes('Buzze'))vibre(30);avant=n}}
 
-function buzz(){const n=Date.now();if(n-dernier<350||moi<0||!R)return;dernier=n;$('buzzer').classList.add('bas');setTimeout(()=>$('buzzer').classList.remove('bas'),160);
+function buzz(){if(S?.roue)return;const n=Date.now();if(n-dernier<350||moi<0||!R)return;dernier=n;$('buzzer').classList.add('bas');setTimeout(()=>$('buzzer').classList.remove('bas'),160);
  if(!app.classList.contains('pret'))return vibre(15);vibre(60);bip([1200,300,620][moi],.16);flash();R.sur('jeu>tv',{t:'buzz',id:M.id,h:Math.round(n+ecart)})}
 $('buzzer').addEventListener('pointerdown',e=>{e.preventDefault();buzz()});
 /* certains téléphones Android et les petites télécommandes à selfie envoient une vraie touche */
-addEventListener('keydown',e=>{if($('jeu').hidden||e.repeat)return;if(['AudioVolumeUp','AudioVolumeDown','VolumeUp','VolumeDown','Enter',' '].includes(e.key)&&!e.target.closest('footer')){e.preventDefault();buzz()}});
+addEventListener('keydown',e=>{if($('jeu').hidden||S?.roue||e.repeat)return;if(['AudioVolumeUp','AudioVolumeDown','VolumeUp','VolumeDown','Enter',' '].includes(e.key)&&!e.target.closest('footer')){e.preventDefault();buzz()}});
 addEventListener('contextmenu',e=>e.preventDefault());
 
 /* secouer ou frapper le téléphone */

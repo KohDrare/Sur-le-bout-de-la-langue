@@ -9,18 +9,21 @@
 <link rel="icon" href="img/langue-3.webp">
 <link rel="stylesheet" href="polices/polices.css">
 <link rel="stylesheet" href="telephone.css">
+<link rel="stylesheet" href="roue.css">
 </head>
 <body>
 <main id="app" class="joueur">
 <section id="entree"><img class="logo" src="img/logo.webp" alt="Sur le bout de la langue"><form id="form"><fieldset id="qui"><legend>Tu es qui ?</legend></fieldset><label>Ton nom<input id="nom" maxlength="14" autocomplete="off" enterkeyhint="go" required></label><label id="lCode">Code affiché sur la télé<input id="code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label><button class="gros">Prendre ma place</button></form><p id="mot" role="status"></p><div id="reprendre"></div></section>
 <section id="jeu" hidden><header><b id="moi"></b><span id="pts"></span></header><p id="dit" role="status"></p>
 <button id="buzzer" aria-label="Buzzer"><i></i></button>
+<div id="casino" hidden></div>
 <footer><button id="secoue" aria-pressed="false">Buzzer en secouant</button><button id="partir">Quitter</button></footer></section>
 <div id="reseau" role="status" hidden>Connexion…</div>
 </main>
 <script src="lib/mqtt.min.js"></script>
 <script src="reseau.js"></script>
 <script>const PERSOS=[{id:"jnoun",nom:"Le Jnoun"},{id:"nateh",nom:"Nateh"},{id:"carlo",nom:"Carlo"}]</script>
+<script src="roue.js"></script>
 <script src="joueur.js"></script>
 </body>
 </html>

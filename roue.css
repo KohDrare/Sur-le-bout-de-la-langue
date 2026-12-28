@@ -1,0 +1,38 @@
+/* Le tapis : même dessin sur la télé et sur les téléphones */
+.tapis{--u:1px;display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:calc(var(--u)*6)}
+.case{position:relative;grid-column:span 3;display:flex;align-items:center;justify-content:center;gap:.4em;padding:0;margin:0;border:calc(var(--u)*2) solid #ffc93c;border-radius:calc(var(--u)*10);background:#3a070c;color:#fff3e2;font:900 calc(var(--u)*17)/1 Nunito,sans-serif;min-height:0;transition:opacity .3s,filter .3s}
+.case.num span{font:400 calc(var(--u)*23)/1 var(--titre)}.case small{font-size:.72em;color:#ffd98a}.case.num:not(.c-n0){flex-direction:column;gap:.1em}
+.case.c-n0{grid-column:1/-1}
+.case.c-rouge,.case.rouge{background:linear-gradient(#ee2b36,#a5131d)}.case.c-noir,.case.noir{background:linear-gradient(#2b1215,#0c0304)}.case.zero{background:linear-gradient(#ffe07a,#ff8a1a);color:#5c060d}.case.zero small{color:#5c060d}
+.case.c-t1,.case.c-t2,.case.c-t3{flex-direction:column;gap:.15em;font-size:calc(var(--u)*15)}
+.case.c-rouge,.case.c-noir,.case.c-pair,.case.c-impair,.case.c-bas,.case.c-haut{grid-column:span 5}.case.c-rouge small,.case.rouge small{color:#ffe7bd}
+.case em{position:absolute;right:calc(var(--u)*-3);top:calc(var(--u)*-7);display:flex;font-style:normal;z-index:1}
+.jeton{display:grid;place-items:center;width:calc(var(--u)*30);height:calc(var(--u)*30);border-radius:50%;background:radial-gradient(var(--c) 56%,#0000 58%),repeating-conic-gradient(#fff 0 30deg,var(--c) 0 60deg);color:#fff;font:900 calc(var(--u)*15)/1 Nunito,sans-serif;text-shadow:0 1px 2px #000a;box-shadow:0 calc(var(--u)*2) calc(var(--u)*5) #000c;animation:tombe .22s both}.jeton+.jeton{margin-left:calc(var(--u)*-9)}
+@keyframes tombe{from{transform:translateY(-60%) scale(1.5);opacity:0}}
+.case.ok{box-shadow:0 0 calc(var(--u)*18) #ffc93c;border-color:#fff3b0}.case.ko{opacity:.32}
+
+/* télé */
+#roue::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 27% 42%,#ff6a1a38,#0000 50%),#120204b8}
+#cylindre{position:absolute;left:4cqw;top:3cqh;width:min(80cqh,45cqw);aspect-ratio:1;filter:drop-shadow(0 2cqh 3cqh #000d)}
+#cylindre svg{width:100%;height:100%;display:block}#cylindre text{font:400 13px/1 var(--titre)}
+#cylindre span{position:absolute;left:28%;top:28%;width:44%;height:44%;border-radius:50%;overflow:hidden;transition:opacity .3s}#cylindre img{display:block;height:96%;margin:-2% auto 0}
+#cylindre b{position:absolute;left:50%;top:50%;width:36%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:none;place-items:center;font:400 min(17cqh,9.5cqw)/1 var(--titre);color:#fff3e2;border:.6cqh solid #ffc93c}
+#cylindre.fini span{opacity:0}#cylindre.fini b{display:grid;animation:gagneR .5s cubic-bezier(.2,.9,.2,1) both}@keyframes gagneR{from{transform:translate(-50%,-50%) scale(.3);opacity:0}60%{transform:translate(-50%,-50%) scale(1.12);opacity:1}}
+#cylindre.rouge b{background:linear-gradient(#f0333d,#8d0f19)}#cylindre.noir b{background:linear-gradient(#33171a,#0c0304)}#cylindre.zero b{background:linear-gradient(#ffe07a,#ff7a1a);color:#5c060d}
+#rDroite{position:absolute;left:53cqw;right:4cqw;top:5cqh;height:76cqh;display:flex;flex-direction:column;justify-content:space-between;gap:3cqh}
+#rNom{font-size:min(9cqh,4.1cqw);text-align:center;white-space:nowrap}
+#rTapis{--u:min(.17cqh,.1cqw);flex:1;grid-auto-rows:minmax(0,1fr);max-height:62cqh}
+#rJoueurs{position:absolute;left:4cqw;right:4cqw;bottom:3cqh;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2cqw}
+#rJoueurs .j{height:10cqh;border-radius:5cqh;border-color:var(--c);border-width:.5cqh}#rJoueurs .face{height:11.6cqh;margin:-2.4cqh 0 -.4cqh -1cqh}
+#rJoueurs span{line-height:1.1}#rJoueurs small{display:block;font-size:.78em;color:#ffd98a;overflow:hidden;text-overflow:ellipsis}#rJoueurs .main small{color:#8a0f18}
+@container (max-aspect-ratio:1/1){#cylindre{left:50%;transform:translateX(-50%);width:min(76cqw,42cqh)}#rDroite{left:4cqw;right:4cqw;top:47cqh;height:39cqh;gap:1.4cqh}#rNom{font-size:7cqw}#rTapis{--u:min(.22cqw,.1cqh)}}
+
+/* téléphones */
+#casino,#miCorps{display:flex;flex-direction:column;gap:12px}#casino{flex:1;min-height:0;margin-top:10px}#casino .tapis{flex:1;min-height:0;max-height:440px;grid-auto-rows:minmax(0,1fr)}#miCorps .tapis{grid-auto-rows:52px}
+#miCorps{margin:14px 0 18px}#mises .gros{width:100%}.joue #dit{min-height:1.5em;margin-top:8px}
+.reste{text-align:center;color:#ffd98a;font-size:17px;text-shadow:0 1px 6px #000;text-wrap:balance}.reste:empty{display:none}
+.valeurs{display:grid;grid-template-columns:repeat(3,1fr) 1.5fr 1.6fr;gap:7px}.val{min-height:52px;border-radius:99px;background:#2a0508;border:2px solid #c98a22;padding:0 4px;font-size:16px}.val[aria-pressed=true]{background:linear-gradient(#ffe58a,#ffbe2a);color:#4a060b}.val:disabled{opacity:.35}.efface{background:none}.valeurs:has(.val[hidden]){grid-template-columns:1fr}
+.joue::before{content:"";position:absolute;inset:0;background:#120204b8}.joue #dit{position:relative}.joue.main #dit{font-size:clamp(26px,8vw,38px)}.joue.main{background-blend-mode:normal}#joueurs .n small{white-space:normal}
+.sorti .tapis{opacity:.5}
+.laroue{grid-column:1/-1;background:linear-gradient(#ee2b36,#a5131d);font-size:18px;min-height:56px}.p .c:disabled{opacity:.3}
+@media (prefers-reduced-motion:reduce){.jeton,#cylindre b{animation:none!important}}

@@ -9,6 +9,7 @@
 <link rel="icon" href="img/langue-3.webp">
 <link rel="stylesheet" href="polices/polices.css">
 <link rel="stylesheet" href="show.css">
+<link rel="stylesheet" href="roue.css">
 </head>
 <body>
 <script>if(matchMedia("(pointer:coarse) and (max-width:900px)").matches&&!location.search.includes("tele"))location.replace("joueur.html"+location.hash)</script>
@@ -22,6 +23,7 @@
 <div id="choix"></div><div id="info" aria-live="polite"></div><div id="scores"></div></div></section>
 <section class="sc ombre" id="sortie" hidden><div class="bas"><h2 id="sNom" class="relief"></h2><div id="sBande" class="or"><p id="sTexte"></p></div><div id="egal"></div></div></section>
 <section class="sc ombre" id="podium" hidden><div class="bas"><h2 id="pNom" class="relief"></h2><div id="marches"></div></div><canvas id="pluie" aria-hidden="true"></canvas></section>
+<section class="sc" id="roue" hidden><div id="cylindre"></div><div id="rDroite"><h2 id="rNom" class="relief" aria-live="polite"></h2><div id="rTapis"></div></div><div id="rJoueurs"></div></section>
 <video id="film" src="intro.mp4" preload="auto" playsinline hidden aria-label="Bande-annonce : le présentateur ouvre l’émission, présente les trois joueurs et explique les règles"></video>
 <div id="pilote" aria-hidden="true"><div id="langueT"></div><div id="eclair"></div></div>
 <div id="allume"><button id="lancer" class="gros">Allumer le plateau</button></div>
@@ -32,6 +34,7 @@
 <script src="reseau.js"></script>
 <script src="questions.js"></script>
 <script src="personnages.js"></script>
+<script src="roue.js"></script>
 <script src="plateau.js"></script>
 <script src="show.js"></script>
 </body>

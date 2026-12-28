@@ -9,25 +9,30 @@ const menu=(t,l)=>{txt('mT',t);$('mCorps').replaceChildren(...l.map(([x,f,c])=>b
 $('mNon').onclick=()=>$('menu').close();$('eNon').onclick=()=>$('editeur').close();
 
 function recu(_,o){tv=Date.now();if(o.t==='questions'){retouches=o.retouches||{};if(veutEditer){veutEditer=false;editer()}return}if(o.t!=='etat'||S&&o.h<S.h)return;S=o;peindre()}
-let empreinte='';
-function peindre(){$('vide').hidden=true;$('regie').hidden=false;const q=S.scene==='question',Q=S.Q;
+let empreinte='',numMise=0,pourQui=0;
+/* un joueur sans téléphone : l'hôte pose ses jetons pour lui */
+const panneau=Panneau($('miCorps'),mises=>R?.sur('hote>tv',{t:'mise',i:pourQui,num:numMise,mises}));$('miNon').onclick=()=>$('mises').close();
+function miserPour(i){pourQui=i;numMise=S.roue.num;txt('miT',S.noms[i]+' mise');panneau.maj({i,max:bourse(S.scores[i],false),sec:S.scores[i]<=0,ouvert:true,mises:S.roue.mises[i]});$('mises').showModal()}
+function peindre(){$('vide').hidden=true;$('regie').hidden=false;const r=S.roue,q=!r&&S.scene==='question',Q=r?null:S.Q;
  txt('temps',q&&['lue','chrono'].includes(S.etape)?S.reste:'');
  const e=JSON.stringify({...S,h:0,reste:0,_:0});if(e===empreinte)return;empreinte=e;
- txt('ou',S.scene==='titre'?'Salon':S.scene==='podium'?'Podium':S.scene==='sortie'?'Élimination':`Niveau ${S.niv+1}, ${NIVEAUX[S.niv].nom}`+(q?` · ${S.num}/${S.total}`:''));
+ txt('ou',r?'La roue':S.scene==='titre'?'Salon':S.scene==='podium'?'Podium':S.scene==='sortie'?'Élimination':`Niveau ${S.niv+1}, ${NIVEAUX[S.niv].nom}`+(q?` · ${S.num}/${S.total}`:''));
  txt('cat',Q?.cat);txt('rep',Q&&'Réponse : '+Q.r);txt('note',Q?.note);$('choix').replaceChildren(...(Q?.choix||[]).map((c,i)=>el('li','','AB'[i]+'. '+c)));
  const la=S.ids.filter(x=>x).length;
- txt('q',Q?Q.q:S.scene==='titre'?(S.film?'La bande-annonce passe':S.part?'Le générique tourne':!S.allume?'Clique sur « Allumer le plateau » sur le PC':la===3?'Tout le monde est là':`${la} joueur${la>1?'s':''} sur 3. Ils scannent le QR sur la télé.`):S.scene==='niveau'?`Bouchée : ${NIVEAUX[S.niv].bouchee}`:S.scene==='sortie'?(S.out<0?'Égalité en bas du classement. Pose une question de rattrapage et choisis qui sort.':`${S.noms[S.out]} est éliminé et prépare la dernière bouchée.`):'La partie est finie');
+ txt('q',Q?Q.q:r?(r.phase==='mises'?'Les joueurs misent sur leur téléphone. Lance quand tout le monde a posé ses jetons.':r.phase==='tourne'?'La bille tourne…':r.res?`C’est le ${r.res}, ${couleur(r.res)}.`:'Zéro ! Tout le monde croque.'):S.scene==='titre'?(S.film?'La bande-annonce passe':S.part?'Le générique tourne':!S.allume?'Clique sur « Allumer le plateau » sur le PC':la===3?'Tout le monde est là':`${la} joueur${la>1?'s':''} sur 3. Ils scannent le QR sur la télé.`):S.scene==='niveau'?`Bouchée : ${NIVEAUX[S.niv].bouchee}`:S.scene==='sortie'?(S.out<0?'Égalité en bas du classement. Pose une question de rattrapage et choisis qui sort.':`${S.noms[S.out]} est éliminé et prépare la dernière bouchée.`):'La partie est finie');
  const A=$('action');A.replaceChildren();
  if(q&&S.etape==='buzz'){const d=el('div','deux');d.append(bt('gros','Bon',()=>ordre('bon')),bt('gros faux','Faux',()=>ordre('faux')));A.append(el('h2','',S.noms[S.buzz]+' a buzzé'),d,bt('offre','Bon, mais il offre une bouchée',()=>ordre('offre')))}
- else if(S.ex.length)A.append(...S.ex.map(i=>bt('gros',S.noms[i]+' est éliminé',()=>ordre('sortir',{i}))));
- else if(S.scene==='podium')A.append(bt('gros','Nouvelle partie',()=>ordre('nouvelle')));
- else{const m=S.moment,b=bt('gros',S.suite,()=>{if(bloque===m)return;bloque=m;setTimeout(()=>bloque=0,900);ordre('suite',{moment:m})});b.disabled=!S.allume;A.append(b)}
- $('joueurs').replaceChildren(...S.noms.map((n,i)=>{const d=el('div','p'+(S.buzz===i?' a':'')+(S.out===i?' o':'')),b=bt('n',n,()=>menu(n,[...(q&&['lue','chrono'].includes(S.etape)&&S.out!==i&&!S.rates.includes(i)?[['Buzzer à sa place',()=>ordre('buzz',{i})]]:[]),['Changer son nom',()=>{const v=prompt('Son nom',n);if(v)ordre('nom',{i,nom:v})}],['Libérer sa place',()=>ordre('liberer',{i})]]));
-  b.append(el('small','',!S.ids[i]?'sans téléphone':S.ligne[i]?(S.rates.includes(i)?'a raté celle-ci':'connecté'):'déconnecté'));
-  const c=(x,k,dd,l)=>{const z=bt(k,x,()=>ordre('points',{i,d:dd}));z.setAttribute('aria-label',l+' '+n);return z};d.append(b,c('Lait','c l',-2,'Lait, 2 points en moins pour'),c('−','c',-1,'Un point en moins pour'),el('b','',S.scores[i]),c('+','c',1,'Un point en plus pour'));return d}));
+ else if(!r&&S.ex.length)A.append(...S.ex.map(i=>bt('gros',S.noms[i]+' est éliminé',()=>ordre('sortir',{i}))));
+ else if(!r&&S.scene==='podium')A.append(bt('gros','Nouvelle partie',()=>ordre('nouvelle')));
+ else{const m=S.moment,b=bt('gros',S.suite,()=>{if(bloque===m)return;bloque=m;setTimeout(()=>bloque=0,900);ordre('suite',{moment:m})});b.disabled=!S.allume||r?.phase==='tourne';A.append(b);if(r?.phase==='mises')A.append(bt('offre','Fermer la roue sans jouer',()=>ordre('fermer',{moment:m})))}
+ if($('mises').open&&(r?.phase!=='mises'||r.num!==numMise))$('mises').close();
+ $('joueurs').replaceChildren(...S.noms.map((n,i)=>{const d=el('div','p'+(S.buzz===i?' a':'')+(S.out===i?' o':'')),b=bt('n',n,()=>menu(n,[...(r?.phase==='mises'&&S.out!==i&&!S.ligne[i]?[['Miser à sa place',()=>miserPour(i)]]:[]),...(q&&['lue','chrono'].includes(S.etape)&&S.out!==i&&!S.rates.includes(i)?[['Buzzer à sa place',()=>ordre('buzz',{i})]]:[]),['Changer son nom',()=>{const v=prompt('Son nom',n);if(v)ordre('nom',{i,nom:v})}],['Libérer sa place',()=>ordre('liberer',{i})]]));
+  const bi=r?.bilan?.[i],ti=total(r?.mises[i]);b.append(el('small','',r&&S.out!==i?(bi?[bi.d?(bi.d>0?'+':'−')+pts(Math.abs(bi.d)):bi.mise&&!bi.croque?'rend sa mise':'',bi.croque?'croque':''].filter(Boolean).join(', ')||'n’a rien misé':ti?Object.entries(r.mises[i]).map(([c,v])=>`${v} sur ${nomCase(c)}`).join(', '):S.ligne[i]?'n’a pas encore misé':'sans téléphone, touche ici pour miser'):!S.ids[i]?'sans téléphone':S.ligne[i]?(S.rates.includes(i)?'a raté celle-ci':'connecté'):'déconnecté'));
+  const c=(x,k,dd,l)=>{const z=bt(k,x,()=>ordre('points',{i,d:dd}));z.setAttribute('aria-label',l+' '+n);z.disabled=!!r;return z};d.append(b,c('Lait','c l',-2,'Lait, 2 points en moins pour'),c('−','c',-1,'Un point en moins pour'),el('b','',S.scores[i]),c('+','c',1,'Un point en plus pour'));return d}));
  const an=bt('plat','Annuler',()=>ordre('annuler'));an.disabled=!S.annule;
- $('outils').replaceChildren(an,bt('plat',S.muet?'Son coupé':'Son',()=>ordre('son')),bt('plat','Plus',()=>menu('Plus',[...(S.scene==='titre'&&!S.part&&S.allume?[['Lancer sans la bande-annonce',()=>ordre('sansfilm')]]:[]),['Modifier les questions',()=>{veutEditer=true;ordre('questions')}],['Aller à un niveau',()=>menu('Aller à un niveau',NIVEAUX.map((x,n)=>[`${n+1}. ${x.nom}`,()=>ordre('niveau',{n})]))],['Recommencer la partie à zéro',()=>menu('Tout remettre à zéro ?',[['Oui, on recommence',()=>ordre('nouvelle'),'gros']])]])));
- txt('suivante',S.suivante&&'Ensuite : '+S.suivante)}
+ const ro=bt('plat laroue','Lancer la roue',()=>ordre('roue'));ro.disabled=!S.peutRoue;ro.hidden=!!r;
+ $('outils').replaceChildren(ro,an,bt('plat',S.muet?'Son coupé':'Son',()=>ordre('son')),bt('plat','Plus',()=>menu('Plus',[...(S.scene==='titre'&&!S.part&&S.allume?[['Lancer sans la bande-annonce',()=>ordre('sansfilm')]]:[]),['Modifier les questions',()=>{veutEditer=true;ordre('questions')}],...(r?[]:[['Aller à un niveau',()=>menu('Aller à un niveau',NIVEAUX.map((x,n)=>[`${n+1}. ${x.nom}`,()=>ordre('niveau',{n})]))]]),['Recommencer la partie à zéro',()=>menu('Tout remettre à zéro ?',[['Oui, on recommence',()=>ordre('nouvelle'),'gros']])]])));
+ txt('suivante',!r&&S.suivante&&'Ensuite : '+S.suivante)}
 
 /* les questions, modifiables depuis le canapé */
 function editer(){const c=$('eCorps');c.replaceChildren();const ch=(id,l,v,t='input')=>{const w=el('label','',l),x=el(t);x.id=id;x.value=v||'';w.append(x);return w};

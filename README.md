@@ -15,9 +15,21 @@ Un jeu télé maison à trois joueurs : un quiz où l'on mange de plus en plus p
 
 Tout le monde a besoin d'Internet (Wi-Fi ou 4G), pas forcément du même réseau.
 
+## La roue
+
+À tout moment, le présentateur touche « Lancer la roue » sur sa régie. Le jeu se met en pause et chaque buzzer devient un tapis de casino : les joueurs y misent leurs points, et la télé montre les jetons en direct. « Rien ne va plus, on lance » bloque les mises et fait tourner la bille, puis les points sont comptés tout seuls. « Reprendre l'émission » remet le jeu où il en était, chrono compris.
+
+- 13 cases, de 0 à 12. Un numéro rend 12 fois la mise, un groupe de quatre 3 fois, rouge, noir, pair, impair et les moitiés 2 fois.
+- Zéro : seules les mises posées sur le zéro gagnent, et tout le monde croque.
+- Un joueur sans point a quand même un jeton : s'il perd, il prend une bouchée.
+- Un joueur éliminé ne mise pas. Pour un joueur sans téléphone, le présentateur touche son nom et mise à sa place.
+- « Annuler » efface toute la roue, points compris.
+
+Règles, gains et dessin sont dans `roue.js` et `roue.css`.
+
 ## Si un téléphone lâche
 
-Le clavier du PC marche toujours : `Espace` la suite, `1` `2` `3` buzzer, `V` bon, `B` bon et il offre une bouchée, `X` faux, `L` puis un numéro pour le lait, `Z` annuler, `F` plein écran, `S` son, `H` réafficher le QR du présentateur dans le salon.
+Le clavier du PC marche toujours : `Espace` la suite, `1` `2` `3` buzzer, `V` bon, `B` bon et il offre une bouchée, `X` faux, `L` puis un numéro pour le lait, `R` ouvrir la roue (puis `Espace` pour lancer et reprendre), `Z` annuler, `F` plein écran, `S` son, `H` réafficher le QR du présentateur dans le salon.
 
 ## Les questions
 
