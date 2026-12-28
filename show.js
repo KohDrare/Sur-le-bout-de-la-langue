@@ -94,13 +94,13 @@ function dessiner(){
  if(E.scene==='podium')dessinePodium();
  realiser();
 }
-/* La chasse aux photos : une carte par photo cachée, elle se retourne quand quelqu'un la rapporte */
+/* La chasse aux photos : une carte par photo cachée, elle s'allume quand quelqu'un la rapporte */
 let vuCartes='';
 function cartes(n){const c=$('cartes');c.hidden=!n;if(!n){vuCartes='';return}const avant=vuCartes?JSON.parse(vuCartes):null,k=JSON.stringify([E.trouve,noms]);if(k===vuCartes)return;vuCartes=k;
- c.replaceChildren(...Array.from({length:n},(_,i)=>{const q=E.trouve[i],d=el('div','carteP or'+(q!=null?' vue':'')+(q!=null&&avant&&avant[0][i]!==q?' va':'')),f=el('div');if(q!=null){const p=photos['Photo cachée '+(i+1)];if(p){const v=el('img','tof');v.src=p;v.alt='';f.append(v)}else{const v=visage(q);v.className='seul';f.append(v)}f.append(el('b','',noms[q]))}else{const v=el('img','dos');v.src='img/langue-4.webp';v.alt='';f.append(v,el('b','',i+1))}d.append(f);return d}))}
+ c.replaceChildren(...Array.from({length:n},(_,i)=>{const q=E.trouve[i],d=el('div','carteP or'+(q!=null?' vue':'')+(q!=null&&avant&&avant[0][i]!==q?' va':'')),f=el('div'),v=i<3?visage(i):el('img','tof');if(i<3)v.className='seul';else{v.src=BONUS.img;v.alt=''}f.append(v,el('b','',q!=null?`${noms[q]} +${valeurPhoto(i,q)}`:i<3?noms[i]:BONUS.nom));d.append(f);return d}))}
 function chasser(){stop();E.etape='chasse';tic=setInterval(()=>{E.duree++;E.reste=20-E.duree%8;joue('tic',E.trouve.filter(x=>x!=null).length===NIVEAUX[E.niv].chasse-1);montrer()},1000)}
-function trouver(i,p){const n=NIVEAUX[E.niv].chasse;if(E.roue||E.etape!=='chasse'||!(i>=0&&i<n)||![0,1,2].includes(p)||E.trouve[i]!=null)return;retenir();E.trouve=Array.from({length:n},(_,j)=>j===i?p:E.trouve[j]??null);E.scores[p]++;E.info=`${noms[p]} trouve la photo ${i+1}`;joue('jackpot');ACTEURS.jouer(p,'bon');anime($('eclair'),'va');if(E.trouve.every(x=>x!=null))finChasse();montrer()}
-function finChasse(){stop();E.etape='reponse';E.reste=20;E.rates=[0,1,2].filter(p=>!E.trouve.includes(p));E.info=E.rates.length?`${liste(E.rates)} ${E.rates.length>1?'n’ont rien trouvé et reprennent':'n’a rien trouvé et reprend'} une bouchée`:'Tout le monde en a trouvé une. Personne ne croque.';E.rates.forEach(p=>ACTEURS.jouer(p,'feu'))}
+function trouver(i,p){const n=NIVEAUX[E.niv].chasse;if(E.roue||E.etape!=='chasse'||!(i>=0&&i<n)||![0,1,2].includes(p)||E.trouve[i]!=null)return;retenir();E.trouve=Array.from({length:n},(_,j)=>j===i?p:E.trouve[j]??null);const v=valeurPhoto(i,p);E.scores[p]+=v;E.info=i===p?`${noms[p]} trouve sa propre photo : ${v} points`:`${noms[p]} rapporte ${i<3?noms[i]:BONUS.nom} : ${v} points`;joue('jackpot');ACTEURS.jouer(p,'bon');anime($('eclair'),'va');if(E.trouve.every(x=>x!=null))finChasse();montrer()}
+function finChasse(){stop();E.etape='reponse';E.reste=20;E.rates=[0,1,2].filter(p=>!E.trouve.includes(p));E.info=E.rates.length?`${liste(E.rates)} ${E.rates.length>1?'n’ont rien trouvé et reprennent':'n’a rien trouvé et reprend'} une bouchée`:'Tout le monde en a rapporté une. Personne ne croque.';E.rates.forEach(p=>ACTEURS.jouer(p,'feu'))}
 /* « Qui est-ce ? » : le haut du crâne d'abord, puis le cadre s'ouvre sur toute la photo */
 let vuPortrait='',vueP=null;
 function portrait(Q,ouvert,cle){const ph=$('photo'),v=$('photoI'),src=image(Q);vueP=[Q,ouvert];
@@ -149,7 +149,7 @@ const reserve={};
 function niveau(n){stop();preparerIntro(n);for(const q of QUESTIONS[n])if(q.img&&!reserve[q.img]){const i=reserve[q.img]=new Image();i.src=q.img}E={...E,scene:'niveau',niv:n,qi:0,buzz:-1,rates:[],info:''};joue('niveau',n);compte=6;compter();montrer()}
 function compter(){stop();tic=setInterval(()=>{compte--;if(compte<=0){stop();joue('croque')}else if(compte<=3)joue('tic',true);montrer()},1000)}
 function poser(i){stop();E={...E,scene:'question',qi:i,etape:'lue',reste:20,buzz:-1,rates:[],info:'',votes:[null,null,null],justes:[]};joue('question');
- if(rafale()){E.etape='vote';E.reste=TEMPSR;E.info='Réponds sur ton téléphone';minuter()}else if(NIVEAUX[E.niv].portraits)tourner();else if(NIVEAUX[E.niv].chasse){E.trouve=[];E.duree=0;E.info='Rapporte-la au présentateur';chasser()}montrer()}
+ if(rafale()){E.etape='vote';E.reste=TEMPSR;E.info='Réponds sur ton téléphone';minuter()}else if(NIVEAUX[E.niv].portraits)tourner();else if(NIVEAUX[E.niv].chasse){E.trouve=[];E.duree=0;E.info='Rapporte tes photos au présentateur';chasser()}montrer()}
 function minuter(){stop();tic=setInterval(()=>{E.reste--;if(E.reste<=0)return reveler();joue('tic',E.reste<=3);montrer()},1000)}
 /* la rafale : un vote par personne, la réponse tombe quand tout le monde a répondu ou à la fin du temps */
 const jouent=()=>[0,1,2].filter(i=>E.out!==i&&(places[i]?.id||E.votes[i]!==null));
@@ -232,7 +232,7 @@ function recuBuzz(i,t){const n=Date.now();t=Math.min(n,Math.max(n-1200,t||n));
  if(E.scene==='question'&&E.etape==='chasse'){joue('buzz',i);E.info=`${noms[i]} en a une !`;return montrer()}
  if(E.scene!=='question'||!['lue','chrono'].includes(E.etape)||E.rates.includes(i)||E.out===i)return;
  course.push([t,i]);if(course.length===1)setTimeout(()=>{const g=course.sort((a,b)=>a[0]-b[0])[0][1];course=[];buzzer(g)},160)}
-let recue='';const clesPhotos=()=>[...QUESTIONS.flat().map(q=>q.perso),...NIVEAUX.flatMap(n=>Array.from({length:n.chasse||0},(_,i)=>'Photo cachée '+(i+1)))].filter(Boolean);
+let recue='';const clesPhotos=()=>[...QUESTIONS.flat().map(q=>q.perso)].filter(Boolean);
 const manque=()=>QUESTIONS.flat().filter(q=>q.perso&&!photos[q.perso]).map(q=>q.perso);
 function recuPhoto(o){if(!clesPhotos().includes(o.cle)||!/^data:image\/jpeg;base64,[\w+/=]+$/.test(o.data||'')||o.data.length>500000)return;const la=E.scene==='question'?qs(E.niv)[E.qi]:null;photos[o.cle]=o.data;try{localStorage.setItem('sbl-photos',JSON.stringify(photos))}catch{}
  if(la&&NIVEAUX[E.niv].portraits)E.qi=Math.max(0,qs(E.niv).indexOf(la));vuPortrait=vuCartes='';recue=o.cle;montrer();recue=''}

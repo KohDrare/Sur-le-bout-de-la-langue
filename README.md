@@ -43,7 +43,7 @@ Un niveau marqué `rafale` dans `questions.js` se joue sans buzzer : chaque joue
 
 ### La chasse aux photos
 
-Un niveau marqué `chasse` se joue debout. Avant la soirée, le présentateur imprime les photos, écrit leur numéro au dos et les cache. La télé montre une carte par photo. Un joueur qui en trouve une la rapporte : le présentateur touche « Photo 2 trouvée », puis son nom, il marque 1 point et la carte se retourne. À la fin, ceux qui n'ont rien trouvé reprennent une bouchée. Les photos peuvent être ajoutées depuis la régie (Plus, « Ajouter les photos ») pour s'afficher à la télé : elles restent sur le PC. Au clavier : `1` `2` `3` donnent la prochaine photo au joueur.
+Un niveau marqué `chasse` se joue debout. Avant la soirée, le présentateur imprime et cache la photo de chaque joueur, plus une photo bonus (`BONUS` dans `questions.js`). Rapporter sa propre photo vaut 5 points, n'importe quelle autre 2 points, et chacun peut en prendre autant qu'il veut. Le présentateur touche la photo sur sa régie, puis le nom de celui qui la rapporte. À la fin, ceux qui n'ont rien rapporté reprennent une bouchée. Au clavier : `1` `2` `3` donnent la prochaine photo au joueur.
 
 ### Les manches portraits
 
