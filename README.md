@@ -16,6 +16,10 @@ Un jeu télé maison à trois joueurs : un quiz où l'on mange de plus en plus p
 
 Tout le monde a besoin d'Internet (Wi-Fi ou 4G), pas forcément du même réseau.
 
+## Répéter tout seul
+
+Ouvre `test.html` sur le PC : la télé, la régie et les trois joueurs s'affichent côte à côte, déjà connectés. En haut, « Mon vrai téléphone » choisit le rôle à passer sur ton téléphone : sa fenêtre montre alors le QR à scanner, et les autres restent simulées. La répétition repart de zéro à chaque ouverture et ne touche pas à l'émission enregistrée sur le PC. Elle reprend les questions modifiées, mais celles modifiées pendant la répétition ne sont pas gardées. Les photos ajoutées, elles, restent. Chaque cadre a sa propre mémoire grâce à `essai.js`.
+
 ## La roue
 
 À tout moment, le présentateur touche « Lancer la roue » sur sa régie. Le jeu se met en pause et chaque buzzer devient un tapis de casino : les joueurs y misent leurs points, et la télé montre les jetons en direct. « Rien ne va plus, on lance » bloque les mises et fait tourner la bille, puis les points sont comptés tout seuls. « Reprendre l'émission » remet le jeu où il en était, chrono compris.
@@ -63,4 +67,4 @@ Bibliothèques : [MQTT.js](https://github.com/mqttjs/MQTT.js) et [qrcode-generat
 
 ## À chaque mise à jour du site
 
-Augmenter `VERSION` dans `roue.js` et tous les `?v=` dans `index.html`, `hote.html` et `joueur.html`. Sans ça, un téléphone ou le PC peut garder une vieille page.
+Augmenter `VERSION` dans `roue.js` et tous les `?v=` dans `index.html`, `hote.html`, `joueur.html` et `test.html`. Sans ça, un téléphone ou le PC peut garder une vieille page.
