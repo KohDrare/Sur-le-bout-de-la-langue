@@ -35,7 +35,7 @@ const QUESTIONS = [
     ikea('KNAGGLIG', 'knagglig-boite-pin__1191243_pe900582', 'Une caisse en bois.'),
   ],
   [
-    { cat: 'Culture du vide', q: 'Qu’est-ce qui pèse le plus lourd ?', choix: ['Un T-Max', '1 500 Capri-Sun'], r: '1 500 Capri-Sun', note: 'Environ 315 kilos, contre 220.' },
+    { cat: 'Culture du vide', q: '', r: '', note: '' }, // place libre : sautée à l'antenne
     { cat: 'Culture du vide', q: 'Laquelle de ces recettes a vraiment existé sur TikTok ?', choix: ['Le café à la harissa', 'Le tiramisu au Babybel'], r: 'Le café à la harissa' },
     { cat: 'Dossier', q: 'Qui de vous trois s’endormirait le premier à un mariage ?', r: 'La table vote', note: 'Le désigné reprend une bouchée.' },
     { cat: 'Dossier', q: 'Qui de vous trois a l’historique de recherche le plus gênant ?', r: 'La table vote', note: 'Le désigné reprend une bouchée.' },
