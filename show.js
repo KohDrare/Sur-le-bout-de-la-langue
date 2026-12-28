@@ -95,9 +95,10 @@ function dessiner(){
  realiser();
 }
 /* La chasse aux photos : une carte par photo cachée, elle s'allume quand quelqu'un la rapporte */
-let vuCartes='';
+/* la photo souvenir porte déjà le nom du personnage : si le joueur est renommé, on montre juste sa tête */
+const photoDe=i=>`img/photo-${PERSOS[i].id}.webp`;let vuCartes='';
 function cartes(n){const c=$('cartes');c.hidden=!n;if(!n){vuCartes='';return}const avant=vuCartes?JSON.parse(vuCartes):null,k=JSON.stringify([E.trouve,noms]);if(k===vuCartes)return;vuCartes=k;
- c.replaceChildren(...Array.from({length:n},(_,i)=>{const q=E.trouve[i],d=el('div','carteP or'+(q!=null?' vue':'')+(q!=null&&avant&&avant[0][i]!==q?' va':'')),f=el('div'),v=visage(i);v.className='seul';f.append(v,el('b','',q!=null?`${noms[q]} +${valeurPhoto(i,q)}`:noms[i]));d.append(f);return d}))}
+ c.replaceChildren(...Array.from({length:n},(_,i)=>{const q=E.trouve[i],d=el('div','carteP or'+(q!=null?' vue':'')+(q!=null&&avant&&avant[0][i]!==q?' va':'')),f=el('div'),v=noms[i]===PERSOS[i].nom?el('img','tof'):visage(i),t=v.className==='tof';if(t){v.src=photoDe(i);v.alt=noms[i]}else v.className='seul';f.append(v);if(q!=null||!t)f.append(el('b','',q!=null?`${noms[q]} +${valeurPhoto(i,q)}`:noms[i]));d.append(f);return d}))}
 function chasser(){stop();E.etape='chasse';tic=setInterval(()=>{E.duree++;E.reste=20-E.duree%8;joue('tic',E.trouve.filter(x=>x!=null).length===NIVEAUX[E.niv].chasse-1);montrer()},1000)}
 function trouver(i,p){const n=NIVEAUX[E.niv].chasse;if(E.roue||E.etape!=='chasse'||!(i>=0&&i<n)||![0,1,2].includes(p)||E.trouve[i]!=null)return;retenir();E.trouve=Array.from({length:n},(_,j)=>j===i?p:E.trouve[j]??null);const v=valeurPhoto(i,p);E.scores[p]+=v;E.info=i===p?`${noms[p]} trouve sa propre photo : ${v} points`:`${noms[p]} rapporte la photo de ${noms[i]} : ${v} points`;joue('jackpot');ACTEURS.jouer(p,'bon');anime($('eclair'),'va');if(E.trouve.every(x=>x!=null))finChasse();montrer()}
 function finChasse(){stop();E.etape='reponse';E.reste=20;E.rates=[0,1,2].filter(p=>!E.trouve.includes(p));E.info=E.rates.length?`${liste(E.rates)} ${E.rates.length>1?'n’ont rien trouvé et reprennent':'n’a rien trouvé et reprend'} une bouchée`:'Tout le monde en a rapporté une. Personne ne croque.';E.rates.forEach(p=>ACTEURS.jouer(p,'feu'))}
@@ -261,5 +262,5 @@ addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.repeat)retur
  if(m&&!arme&&!filme&&allume&&rafale()&&E.etape==='vote'){e.preventDefault();return voter((m[1]-1)%3,m[1]>3?1:0)}
  if(n&&!arme&&!E.roue&&!filme&&E.scene==='question'&&E.etape==='chasse'){e.preventDefault();return trouver(Array.from({length:NIVEAUX[E.niv].chasse},(_,i)=>E.trouve[i]??null).indexOf(null),n[1]-1)}
  if(n){e.preventDefault();return enFilm()?0:viser(n[1]-1)}const f={' ':suite,v:()=>juger(true),b:()=>juger(true,true),x:()=>juger(false),l:()=>arme='lait','+':()=>arme='plus',r:ouvrirRoue,z:annuler,f:plein,s:couper,h:()=>{montreHote=!montreHote;if(E.scene==='titre')salon()}}[k];if(f){e.preventDefault();document.activeElement?.blur?.();if(!enFilm()||[suite,plein,couper].includes(f)||intro&&f===annuler)f()}});
-if(E.roue)E.roue=null;if(E.etape==='chrono')E.etape='lue';for(const q of QUESTIONS[E.niv])if(q.img)(reserve[q.img]=new Image()).src=q.img;txt('lancer',reste?'Nouvelle émission':'Allumer le plateau');$('reprise').hidden=!reste;txt('repriseOu',E.scene==='titre'?'Au salon':E.scene==='podium'?'Au podium':`Manche ${E.niv+1}, scores ${E.scores.join(' · ')}`);montrer();
+if(E.roue)E.roue=null;if(E.etape==='chrono')E.etape='lue';for(const q of QUESTIONS[E.niv])if(q.img)(reserve[q.img]=new Image()).src=q.img;[0,1,2].forEach(i=>(reserve[photoDe(i)]=new Image()).src=photoDe(i));txt('lancer',reste?'Nouvelle émission':'Allumer le plateau');$('reprise').hidden=!reste;txt('repriseOu',E.scene==='titre'?'Au salon':E.scene==='podium'?'Au podium':`Manche ${E.niv+1}, scores ${E.scores.join(' · ')}`);montrer();
 }
