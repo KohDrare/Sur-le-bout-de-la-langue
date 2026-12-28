@@ -35,6 +35,10 @@ Le clavier du PC marche toujours : `Espace` la suite, `1` `2` `3` buzzer, `V` bo
 
 `questions.js` contient les questions de départ. Ce dépôt est public : les vrais dossiers sur les copains se tapent depuis la régie (Plus, puis Modifier les questions). Ils sont enregistrés sur le PC de la soirée, dans son navigateur.
 
+### Les manches rafale
+
+Un niveau marqué `rafale` dans `questions.js` se joue sans buzzer : chaque joueur choisit entre deux boutons sur son téléphone, puis l'image s'affiche avec la réponse. Une bonne réponse vaut 1 point, une mauvaise une bouchée. Le niveau 2 est « Pokémon ou IKEA ? », en 10 noms. Au clavier : `1` `2` `3` votent le premier choix, `4` `5` `6` le second. Les images viennent de PokeAPI et d'ikea.com, il faut donc Internet sur le PC.
+
 ## Comment ça communique
 
 Aucun serveur à installer. Les pages s'échangent des messages par des relais MQTT publics, plusieurs en même temps, et chiffrés avec le code de la partie (`reseau.js`).

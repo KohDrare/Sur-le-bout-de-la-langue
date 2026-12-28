@@ -45,7 +45,10 @@ function peindreRoue(){const r=S.roue,out=S.out===moi,p=r.num+r.phase,neuf=p!==p
  if(b&&b.croque&&b.d)t+=' Et tu croques.';if(out)t=r.phase==='mises'?'Éliminé. Regarde-les tout perdre.':'Regarde la télé';
  $('dit').textContent=t;app.className='joueur joue '+(b?.d>0?'main':'');avant='';
  if(neuf){if(r.phase==='mises'){vibre([60,40,60]);flash()}else if(b?.d>0){vibre([80,50,160]);bip(880,.25);flash()}else if(b&&(b.d<0||b.croque)){vibre(400);bip(130,.4)}}}
-function peindre(){$('casino').hidden=!S.roue;$('buzzer').hidden=!!S.roue;document.querySelector('#jeu footer').hidden=!!S.roue;
+/* la rafale : deux gros boutons à la place du buzzer */
+let choisi=null,cleV='',envoiV=0;
+[...$('duel').children].forEach((b,v)=>b.onclick=()=>{if(choisi!==null||S?.etape!=='vote'||!S.raf)return;choisi=v;vibre(60);bip([1200,300,620][moi],.16);R.sur('jeu>tv',{t:'vote',id:M.id,v,cle:S.raf.cle});envoiV=Date.now();peindre()});
+function peindre(){$('duel').hidden=true;$('casino').hidden=!S.roue;$('buzzer').hidden=!!S.roue;document.querySelector('#jeu footer').hidden=!!S.roue;
  if(S.roue){$('entree').hidden=true;$('jeu').hidden=false;$('moi').textContent=S.noms[moi];$('pts').textContent=S.scores[moi];return peindreRoue()}phase='';
  $('entree').hidden=true;$('jeu').hidden=false;$('moi').textContent=S.noms[moi];$('pts').textContent=S.scores[moi];
  const q=S.scene==='question',ouvert=q&&['lue','chrono'].includes(S.etape)&&!S.rates.includes(moi)&&S.out!==moi;let c='attend',t='Regarde la télé';
@@ -59,6 +62,10 @@ function peindre(){$('casino').hidden=!S.roue;$('buzzer').hidden=!!S.roue;docume
  else if(q&&S.etape==='temps')t='Trop tard, une bouchée !';
  else if(S.scene==='sortie')t=S.out<0?'Égalité…':'Tu es en finale !';
  else if(S.scene==='podium'){const r=[0,1,2].sort((a,b)=>(a===S.out)-(b===S.out)||S.scores[b]-S.scores[a]);const nul=S.scores[r[0]]===S.scores[r[1]];if(nul&&S.out!==moi)t='Mort subite !';else if(r[0]===moi){c='main';t='Tu as gagné !'}else t=r[1]===moi?'Deuxième':'Troisième'}
+ if(!S.raf||S.etape==='vote'&&(S.raf.cle!==cleV||!S.raf.a[moi]&&Date.now()-envoiV>2500)){choisi=null;cleV=S.raf?S.raf.cle:''}
+ const vote=S.raf&&S.etape==='vote'&&S.out!==moi,fait=choisi!==null||S.raf?.a[moi];$('duel').hidden=!vote;$('buzzer').hidden=!!vote;
+ if(vote){c='attend';t=fait?'C’est noté':'Réponds !';[...$('duel').children].forEach((b,i)=>{b.textContent=S.raf.choix[i];b.disabled=!!fait;b.setAttribute('aria-pressed',choisi===i)})}
+ else if(S.raf&&S.etape==='reponse'&&S.out!==moi){if(S.raf.justes.includes(moi)){c='main';t='Bien vu !'}else t='Raté, une bouchée !'}
  $('dit').textContent=t;app.className='joueur '+c;
  const n=c+t;if(n!==avant){if(c==='main'){vibre([80,50,160]);bip(880,.25);flash()}else if(t.startsWith('Raté')){vibre(400);bip(130,.4)}else if(t==='Buzze !'&&!avant.includes('Buzze'))vibre(30);avant=n}}
 

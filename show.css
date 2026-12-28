@@ -112,3 +112,11 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}[h
 
 #film{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;z-index:4}
 #places .face{height:11cqh;margin:-2.6cqh 0 -.4cqh -1cqh}#places .j:not(.la) .face{filter:grayscale(1) brightness(.6)}
+
+/* la rafale : l'image tombe avec la réponse */
+#photo{position:absolute;left:50%;top:3cqh;margin:0;width:min(56cqh,60cqw);height:46cqh;translate:-50% 0;border-radius:4cqh;padding:.7cqh;z-index:1}#photo>div{background:#fff;padding:2cqh;display:grid;place-items:center;overflow:hidden}
+#photoI{width:100%;height:100%;object-fit:contain;min-height:0}#photo.va{animation:tombe .6s cubic-bezier(.2,1.3,.4,1) both}@keyframes tombe{from{transform:translateY(-60cqh) rotate(-7deg)}}
+.j.vote{border-color:#fff0a8;box-shadow:0 0 3cqh #ffae2a99}.j.vote span::after{content:" ✓";color:#ffc93c}
+.quatre{gap:1.2cqh 2cqw!important}.quatre .barre{height:7.6cqh}.quatre .barre>div{font-size:min(3.9cqh,2.5cqw)}
+.duel .barre>div{justify-content:center;font-size:min(5cqh,3cqw)}
+#nManche{margin:3.4cqh 0 0;font-weight:400;font-size:min(8cqh,4.6cqw);animation:arrive .5s 1s both}#niveau.mange #nManche{display:none}
