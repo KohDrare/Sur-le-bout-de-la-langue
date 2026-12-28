@@ -19,13 +19,14 @@ const ikea = (q, f, note) => ({ cat: 'Pokémon ou IKEA ?', q, choix: ['Pokémon'
 const POINTS_RIRE = 5;
 const valeurPhoto = (photo, joueur) => photo === joueur ? 5 : 2;
 const qui = (r, img, cadre, note = '') => ({ cat: 'Qui est-ce ?', q: 'Qui est-ce ?', r, img, cadre, note });
+// depart : un grand décompte, en secondes, juste avant que la manche commence.
 // intro : la petite vidéo du présentateur, jouée après la bouchée. Sans fichier, la manche démarre directement.
 const NIVEAUX = [
   { nom: 'Tiède', bouchee: 'Sauce samouraï', titre: 'Les questions bêtes', intro: 'manche-1.mp4' },
   { nom: 'Ça chauffe', bouchee: 'Sriracha extra piquante', manche: 'Pokémon ou IKEA ?', rafale: true, intro: 'manche-2.mp4' },
   { nom: 'Ça monte', bouchee: 'Sriracha, double dose', manche: 'Qui est-ce ?', portraits: true, intro: 'manche-3.mp4' },
-  { nom: 'Au secours', bouchee: 'Tabasco Scorpion, quelques gouttes', manche: 'La chasse aux photos', chasse: 3 },
-  { nom: 'En feu', bouchee: 'Toutes les sauces en même temps', manche: 'Interdit de rire', rire: 2 },
+  { nom: 'Au secours', bouchee: 'Tabasco Scorpion, quelques gouttes', manche: 'La chasse aux photos', chasse: 3, depart: 5 },
+  { nom: 'En feu', bouchee: 'Toutes les sauces en même temps', manche: 'Interdit de rire', rire: 2, depart: 5 },
 ];
 const QUESTIONS = [
   [

@@ -17,12 +17,14 @@
 <canvas id="plateau" role="img" aria-label="Le plateau de l’émission : une scène en forme de langue, un point d’interrogation en feu, trois joueurs en personnages 3D derrière leur pupitre et le public"></canvas>
 <section class="sc ombre" id="titre"><div id="logo"><img src="img/logo.webp" alt="Sur le bout de la langue"><i></i></div><div id="carte" class="or"><div><h2 id="carteT"></h2><p id="carteS"></p><div id="qr"></div><div id="code"></div></div></div><div id="places"></div></section>
 <section class="sc" id="niveau" hidden><img id="grande" alt=""><div id="nTexte"><h2 id="nNum" class="relief"></h2><div id="nBande" class="or"><p><span id="nNom"></span><small id="nBouchee"></small></p></div><h3 id="nManche" class="relief" hidden></h3><div id="croque" class="gros" aria-live="polite"></div></div></section>
-<section class="sc ombre" id="question" hidden><figure id="photo" class="or" hidden><div><img id="photoI" alt=""></div></figure><div id="cartes" hidden></div><div id="hab">
+<section class="sc ombre" id="question" hidden><figure id="photo" class="or" hidden><div><img id="photoI" alt=""></div></figure><div id="cartes" hidden></div><div id="vainqueur" hidden><i id="rayons"></i><canvas id="vPluie" aria-hidden="true"></canvas><div id="vFig"></div><div id="vMots"><h2 id="vNom" class="relief"></h2><p id="vTexte"></p></div></div><div id="hab">
 <div class="lignes"><span id="cat"></span><span id="jauge"></span></div>
 <div id="qBande" class="or"><div><h1 id="bandeau"></h1></div><div id="rond"><div id="chrono"></div></div></div>
 <div id="choix"></div><div id="info" aria-live="polite"></div><div id="scores"></div></div></section>
 <section class="sc ombre" id="sortie" hidden><div class="bas"><h2 id="sNom" class="relief"></h2><div id="sBande" class="or"><p id="sTexte"></p></div><div id="egal"></div></div></section>
 <section class="sc ombre" id="podium" hidden><div class="bas"><h2 id="pNom" class="relief"></h2><div id="marches"></div></div><canvas id="pluie" aria-hidden="true"></canvas></section>
+<div id="depart" hidden><p id="departT" class="relief"></p><i id="departO"></i><b id="departN" aria-live="assertive"></b></div>
+<div id="alarme" hidden><i></i><div id="alarmeT"></div><h2 id="alarmeN" class="relief" aria-live="assertive"></h2></div>
 <section class="sc" id="roue" hidden><div id="cylindre"></div><div id="rDroite"><h2 id="rNom" class="relief" aria-live="polite"></h2><div id="rTapis"></div></div><div id="rJoueurs"></div></section>
 <video id="film" src="intro.mp4" preload="auto" playsinline hidden aria-label="Bande-annonce : le présentateur ouvre l’émission, présente les trois joueurs et explique les règles"></video>
 <div id="intro" hidden><video id="filmM" playsinline aria-label="Le présentateur explique la manche en quelques secondes"></video><div id="iTitre" class="or"><p><small id="iNum"></small><span id="iNom"></span></p></div></div>

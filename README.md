@@ -43,7 +43,9 @@ Un niveau marqué `rafale` dans `questions.js` se joue sans buzzer : chaque joue
 
 ### Interdit de rire
 
-Un niveau marqué `rire` se joue à quatre : les trois joueurs et le présentateur, avec ce nombre de vies chacun. Si quelqu'un rit, n'importe quel joueur buzze, même déjà sorti : tout s'arrête. Le présentateur touche sur sa régie le nom de celui qui a ri, ou « Fausse alerte ». Le dernier debout gagne 5 points (`POINTS_RIRE`). Si c'est le présentateur, tout le monde trempe dans la sauce du niveau. Au clavier : `1` `2` `3` pour les joueurs, `4` pour le présentateur.
+Un niveau marqué `rire` se joue à quatre : les trois joueurs et le présentateur, avec ce nombre de vies chacun. Si quelqu'un rit, n'importe quel joueur buzze, même déjà sorti : tout s'arrête. Le présentateur touche sur sa régie le nom de celui qui a ri, ou « Fausse alerte ». L'alarme rouge sonne, puis la vie tombe. Le dernier debout gagne 5 points (`POINTS_RIRE`) et son personnage s'affiche en grand. Si c'est le présentateur, tout le monde trempe dans la sauce du niveau. Au clavier : `1` `2` `3` pour les joueurs, `4` pour le présentateur.
+
+Les niveaux marqués `depart` commencent par un grand décompte, en secondes.
 
 ### La chasse aux photos
 

@@ -52,3 +52,7 @@ dialog{width:min(600px,100vw);max-width:100vw;max-height:92dvh;overflow:auto;bor
 #duel button:first-child{background:linear-gradient(#ff5a5a,#c4151f)}#duel button:last-child{background:linear-gradient(#2a7de0,#0b4a9c);color:#ffdb2e}#duel button:active{transform:scale(.97)}#duel button:disabled{opacity:.3}#duel button[aria-pressed=true]{opacity:1;outline:5px solid #ffc93c}
 
 .gros.pris{opacity:.45;filter:grayscale(.5)}
+
+/* le décompte et la honte */
+.depart #dit{font-size:min(44vw,34vh);line-height:1;min-height:0}.depart #buzzer{visibility:hidden}
+.honte{background:#c4101a!important;animation:honte .4s 4 alternate}.honte #dit{font-size:clamp(40px,14vw,72px)}@keyframes honte{to{background-color:#4a0006}}

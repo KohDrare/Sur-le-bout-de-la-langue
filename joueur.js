@@ -32,7 +32,7 @@ function recu(_,o){tv=Date.now();
  if(o.t!=='etat'||S&&o.h<S.h)return;S=o;aJour(o.v);const etais=moi;moi=o.ids.indexOf(M.id);if(moi<0&&etais>=0){mot('Tu n’es plus dans la partie.');$('entree').hidden=false;$('jeu').hidden=true;return}if(moi>=0)peindre()}
 
 /* la roue : le buzzer laisse la place au tapis */
-let phase='',envoi=0,nMise=0;
+let vuDep=0,honte=false,phase='',envoi=0,nMise=0;
 const envoyer=()=>{envoi=Date.now();nMise=Math.max(nMise+1,envoi);if(S?.roue&&R)R.sur('jeu>tv',{t:'mise',id:M.id,num:S.roue.num,n:nMise,mises:panneau.mises})};
 let groupe=0;const panneau=Panneau($('casino'),()=>{envoi=Date.now();clearTimeout(groupe);groupe=setTimeout(envoyer,120);bip(1500,.05,.12)});
 const pareil=(a,b)=>{const k=Object.keys(a);return k.length===Object.keys(b).length&&k.every(x=>a[x]===b[x])};
@@ -67,9 +67,10 @@ function peindre(){$('duel').hidden=true;$('casino').hidden=!S.roue;$('buzzer').
  const vote=S.raf&&S.etape==='vote'&&S.out!==moi,fait=choisi!==null||S.raf?.a[moi];$('duel').hidden=!vote;$('buzzer').hidden=!!vote;
  if(vote){c='attend';t=fait?'C’est noté':'Réponds !';[...$('duel').children].forEach((b,i)=>{b.textContent=S.raf.choix[i];b.disabled=!!fait;b.setAttribute('aria-pressed',choisi===i)})}
  else if(S.raf&&S.etape==='reponse'&&S.out!==moi){if(S.raf.justes.includes(moi)){c='main';t='Bien vu !'}else t='Raté, une bouchée !'}
- if(S.rire){const v=S.rire.vies[moi];if(S.etape==='rire'){c=S.rire.arret>=0?'attend':'pret';t=S.rire.arret>=0?'Arrêt ! Qui a ri ?':v?`Reste de marbre. ${v} vie${v>1?'s':''}`:'Sorti. Surveille-les !'}else{const g=S.rire.vies.filter(Boolean).length===1?S.rire.vies.findIndex(Boolean):-1;c=g===moi?'main':'attend';t=g===moi?'Tu n’as pas craqué !':g===3?'Trempe dans la sauce !':g<0?'Fini !':`${S.noms[g]} gagne`}}
- if(S.chasse){const k=S.chasse.filter(p=>p===moi).length;if(S.etape==='chasse'){c='pret';t=k?`${k} trouvée${k>1?'s':''}. Continue !`:'Ta photo : 5. Une autre : 2.'}else{c=k?'main':'attend';t=k?`${k} photo${k>1?'s':''} !`:'Raté, une bouchée !'}}
- $('dit').textContent=t;app.className='joueur '+c;
+ if(S.dep){c='attend';t=String(S.dep)}
+ else if(S.rire){const v=S.rire.vies[moi],a=S.rire.alerte;if(S.etape==='rire'&&a>=0){c='attend';t=a===moi?'TU AS RI !':`${a<3?S.noms[a]:'Le présentateur'} a ri !`}else if(S.etape==='rire'){c=S.rire.arret>=0?'attend':'pret';t=S.rire.arret>=0?'Arrêt ! Qui a ri ?':v?`Reste de marbre. ${v} vie${v>1?'s':''}`:'Sorti. Surveille-les !'}else{const g=S.rire.vies.filter(Boolean).length===1?S.rire.vies.findIndex(Boolean):-1;c=g===moi?'main':'attend';t=g===moi?'Tu n’as pas craqué !':g===3?'Trempe dans la sauce !':g<0?'Fini !':`${S.noms[g]} gagne`}}
+ if(S.chasse&&!S.dep){const k=S.chasse.filter(p=>p===moi).length;if(S.etape==='chasse'){c='pret';t=k?`${k} trouvée${k>1?'s':''}. Continue !`:'Ta photo : 5. Une autre : 2.'}else{c=k?'main':'attend';t=k?`${k} photo${k>1?'s':''} !`:'Raté, une bouchée !'}}
+ $('dit').textContent=t;app.className='joueur '+c+(S.dep?' depart':'')+(S.rire&&S.rire.alerte===moi?' honte':'');if(S.dep&&S.dep!==vuDep)vibre(S.dep>1?60:[80,40,220]);vuDep=S.dep;if(S.rire&&S.rire.alerte===moi&&!honte)vibre([500,80,500]);honte=!!S.rire&&S.rire.alerte===moi;
  const n=c+t;if(n!==avant){if(c==='main'){vibre([80,50,160]);bip(880,.25);flash()}else if(t.startsWith('Raté')){vibre(400);bip(130,.4)}else if(t==='Buzze !'&&!avant.includes('Buzze'))vibre(30);avant=n}}
 
 function buzz(){if(S?.roue)return;const n=Date.now();if(n-dernier<350||moi<0||!R)return;dernier=n;$('buzzer').classList.add('bas');setTimeout(()=>$('buzzer').classList.remove('bas'),160);
