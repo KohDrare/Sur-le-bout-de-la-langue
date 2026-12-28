@@ -134,3 +134,8 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}[h
 .carteP b{position:absolute;left:0;right:0;bottom:0;padding:1.2cqh 1cqh 1.4cqh;text-align:center;font:400 min(6.4cqh,4cqw)/1 var(--titre);color:var(--jaune)}.carteP.vue b{font:900 min(4cqh,2.4cqw)/1.05 Nunito,sans-serif;background:linear-gradient(#ffe58a,#ffbe2a);color:#4a060b;text-shadow:none}
 .carteP.va{animation:retourne .8s cubic-bezier(.3,1.3,.4,1) both;box-shadow:0 0 7cqh #ffc93c}@keyframes retourne{from{transform:perspective(120cqh) rotateY(180deg) scale(.8)}}
 #chrono.long{font-size:4cqh}
+
+/* l'intro de manche */
+#intro{position:absolute;inset:0;z-index:4;background:#120204}#filmM{display:block;width:100%;height:100%;object-fit:cover}
+#iTitre{position:absolute;left:6cqw;bottom:7cqh;border-radius:99cqh}#iTitre p{padding:1.6cqh 5cqh 1.9cqh}#iTitre small{display:block;font-size:min(3.4cqh,2.6cqw);color:#ffd98a}#iTitre span{font:400 min(6.6cqh,4.6cqw)/1 var(--titre);color:var(--jaune)}
+#iTitre.va{animation:ouvre .6s .25s cubic-bezier(.2,.9,.2,1) both}

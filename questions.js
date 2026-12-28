@@ -12,12 +12,13 @@ const ikea = (q, f, note) => ({ cat: 'Pokémon ou IKEA ?', q, choix: ['Pokémon'
 // perso : photo d'un proche, jamais dans ce dépôt public. Elle s'ajoute depuis la régie (Plus) et reste sur le PC. Sans elle, la question est sautée.
 // Un niveau « chasse » se joue debout : des photos imprimées sont cachées, numérotées au dos. Le premier qui en rapporte une marque le point.
 const qui = (r, img, cadre, note = '') => ({ cat: 'Qui est-ce ?', q: 'Qui est-ce ?', r, img, cadre, note });
+// intro : la petite vidéo du présentateur, jouée après la bouchée. Sans fichier, la manche démarre directement.
 const NIVEAUX = [
-  { nom: 'Tiède', bouchee: 'Sauce douce' },
-  { nom: 'Ça chauffe', bouchee: 'Sauce piquante', manche: 'Pokémon ou IKEA ?', rafale: true },
-  { nom: 'Ça monte', bouchee: 'Piquant et pointe de wasabi', manche: 'Qui est-ce ?', portraits: true },
-  { nom: 'Au secours', bouchee: 'Sauce forte et wasabi', manche: 'La chasse aux photos', chasse: 4 },
-  { nom: 'En feu', bouchee: 'Tout en même temps' },
+  { nom: 'Tiède', bouchee: 'Sauce douce', titre: 'Les questions bêtes', intro: 'manche-1.mp4' },
+  { nom: 'Ça chauffe', bouchee: 'Sauce piquante', manche: 'Pokémon ou IKEA ?', rafale: true, intro: 'manche-2.mp4' },
+  { nom: 'Ça monte', bouchee: 'Piquant et pointe de wasabi', manche: 'Qui est-ce ?', portraits: true, intro: 'manche-3.mp4' },
+  { nom: 'Au secours', bouchee: 'Sauce forte et wasabi', manche: 'La chasse aux photos', chasse: 4, intro: 'manche-4.mp4' },
+  { nom: 'En feu', bouchee: 'Tout en même temps', titre: 'La finale', intro: 'manche-5.mp4' },
 ];
 const QUESTIONS = [
   [
