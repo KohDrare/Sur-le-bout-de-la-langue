@@ -35,6 +35,7 @@ const QUESTIONS = [
     { cat: 'Culture du vide', q: 'Trois vrais villages français, un faux. Lequel n’existe pas ?', choix: ['Arnac-la-Poste', 'Poil', 'Trécon', 'Moncul-sur-Mer'], r: 'Moncul-sur-Mer', note: 'Les trois autres existent vraiment.' },
     { cat: 'Culture du vide', q: 'Qu’est-ce qui pèse le plus lourd ?', choix: ['Teddy Riner', '5 000 nuggets'], r: 'Teddy Riner', note: '5 000 nuggets pèsent environ 80 kilos.' },
     { cat: 'Brainrot', q: 'Mon premier est mon deuxième. Mon deuxième est mon troisième. Mon troisième est mon premier. Mon quatrième n’a rien demandé. Mon tout a une batte en bois.', r: 'Tung Tung Tung Sahur' },
+    { cat: 'Brainrot', q: 'Prends le nombre de Tung dans Tung Tung Tung Sahur. Ajoute le nombre de ginz dans un paquet classique, puis le prix d’un gramme de beuh. Enlève le tout de 100. Combien ?', r: '67', note: '3 + 20 + 10 = 33, et 100 − 33 = 67. Six-seven.' },
   ],
   [
     ikea('TROFAST', 'trofast-bureau-avec-boites-de-rangement-pin-teinte-blanc-clair-blanc-bleu-clair__1458108_pe992890', 'Un rangement pour enfants.'),
