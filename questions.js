@@ -17,9 +17,10 @@ const NIVEAUX = [
 const QUESTIONS = [
   [
     { cat: 'Culture du vide', q: 'Qu’est-ce qui a duré le plus longtemps : le naufrage du Titanic ou le film ?', r: 'Le film', note: 'Environ 2 h 40 pour le naufrage, 3 h 14 pour le film.' },
-    { cat: 'Culture du vide', q: 'Quelle banque a envoyé le message « Test Cédric », et fait paniquer Internet ?', choix: ['Crédit Agricole', 'Boursorama'], r: 'Crédit Agricole' },
-    { cat: 'Dossier', q: 'Qui de vous trois met le plus de temps à répondre à un message ?', r: 'La table vote', note: 'Le désigné reprend une bouchée.' },
     { cat: 'Culture du vide', q: 'Qu’est-ce qui coûte le plus cher ?', choix: ['Une Galaxie sur TikTok', '800 V-Bucks'], r: 'Une Galaxie sur TikTok', note: 'Entre 11 et 15 euros, contre 8,99 euros.' },
+    { cat: 'Brainrot', q: 'Quel jeu a rendu le mot « sus » célèbre dans le monde entier ?', r: 'Among Us', note: 'Le mot existait déjà : la police britannique l’utilisait pour « suspect ».' },
+    { cat: 'Culture du vide', q: 'Trois vrais villages français, un faux. Lequel n’existe pas ?', choix: ['Arnac-la-Poste', 'Poil', 'Trécon', 'Moncul-sur-Mer'], r: 'Moncul-sur-Mer', note: 'Les trois autres existent vraiment.' },
+    { cat: 'Culture du vide', q: 'Qu’est-ce qui pèse le plus lourd ?', choix: ['Teddy Riner', '5 000 nuggets'], r: 'Teddy Riner', note: '5 000 nuggets pèsent environ 80 kilos.' },
     { cat: 'Brainrot', q: 'Mon premier est mon deuxième. Mon deuxième est mon troisième. Mon troisième est mon premier. Mon quatrième n’a rien demandé. Mon tout a une batte en bois.', r: 'Tung Tung Tung Sahur' },
   ],
   [
@@ -35,21 +36,21 @@ const QUESTIONS = [
     ikea('KNAGGLIG', 'knagglig-boite-pin__1191243_pe900582', 'Une caisse en bois.'),
   ],
   [
-    { cat: 'Culture du vide', q: '', r: '', note: '' }, // place libre : sautée à l'antenne
+    { cat: 'Culture du vide', q: 'Quelle banque a envoyé le message « Test Cédric », et fait paniquer Internet ?', choix: ['Crédit Agricole', 'Boursorama'], r: 'Crédit Agricole' },
     { cat: 'Culture du vide', q: 'Laquelle de ces recettes a vraiment existé sur TikTok ?', choix: ['Le café à la harissa', 'Le tiramisu au Babybel'], r: 'Le café à la harissa' },
     { cat: 'Dossier', q: 'Qui de vous trois s’endormirait le premier à un mariage ?', r: 'La table vote', note: 'Le désigné reprend une bouchée.' },
     { cat: 'Dossier', q: 'Qui de vous trois a l’historique de recherche le plus gênant ?', r: 'La table vote', note: 'Le désigné reprend une bouchée.' },
-    { cat: 'Brainrot', q: 'Quel jeu a rendu le mot « sus » célèbre dans le monde entier ?', r: 'Among Us', note: 'Le mot existait déjà : la police britannique l’utilisait pour « suspect ».' },
+    { cat: 'Dossier', q: 'Qui de vous trois met le plus de temps à répondre à un message ?', r: 'La table vote', note: 'Le désigné reprend une bouchée.' },
   ],
   [
     { cat: 'Culture du vide', q: 'Quel fruit, scotché à un mur, s’est vendu 6,2 millions de dollars en 2024 ?', r: 'Une banane', note: 'L’acheteur l’a mangée.' },
     { cat: 'Brainrot', q: 'Comment s’appelle le requin en baskets ?', r: 'Tralalero Tralala' },
     { cat: 'Dossier', q: 'Qui de vous trois enverrait « tu me manques » à la mauvaise personne ?', r: 'La table vote', note: 'Le désigné reprend une bouchée.' },
     { cat: 'Dossier', q: 'Qui de vous trois tiendrait le moins longtemps sans son téléphone ?', r: 'La table vote', note: 'Le désigné reprend une bouchée.' },
-    { cat: 'Culture du vide', q: 'Trois vrais villages français, un faux. Lequel n’existe pas ?', choix: ['Arnac-la-Poste', 'Poil', 'Trécon', 'Moncul-sur-Mer'], r: 'Moncul-sur-Mer', note: 'Les trois autres existent vraiment.' },
+    { cat: 'Culture du vide', q: '', r: '', note: '' }, // place libre : sautée à l'antenne
   ],
   [
-    { cat: 'Culture du vide', q: 'Qu’est-ce qui pèse le plus lourd ?', choix: ['Teddy Riner', '5 000 nuggets'], r: 'Teddy Riner', note: '5 000 nuggets pèsent environ 80 kilos.' },
+    { cat: 'Culture du vide', q: '', r: '', note: '' }, // place libre : sautée à l'antenne
     { cat: 'Culture du vide', q: 'Dans quelle ville Emmanuel Macron a-t-il lâché son « For sure », lunettes de soleil sur le nez ?', r: 'Davos' },
     { cat: 'Dossier', q: 'Qui de vous trois mourrait le premier dans un film d’horreur ?', r: 'La table vote', note: 'Le désigné reprend une bouchée.' },
     { cat: 'Dossier', q: 'Lequel des deux finalistes va pleurer le premier ?', r: 'La table vote', note: 'Le désigné reprend une bouchée.' },
