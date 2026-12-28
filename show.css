@@ -133,6 +133,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}[h
 #photos figcaption{padding:1cqh .5cqw;text-align:center;font:400 min(2.2cqh,1.8cqw)/1.1 'Bowlby One',sans-serif;color:#ffd23f;white-space:nowrap}
 /* Une photo souvenir, montrée dès la question */
 #photo.souvenir{width:auto;height:42cqh}#photo.souvenir>div{padding:0;background:#120204;border-radius:3.4cqh;height:100%}#photo.souvenir #photoI{width:auto;max-width:80cqw;height:100%}
+#photo.souvenir{width:max-content;transition:height .5s cubic-bezier(.3,1.1,.4,1),box-shadow .4s}#photo.grande{height:94cqh;z-index:3;box-shadow:0 0 0 200cqw #120204eb}#photo.grande #photoI{max-width:92cqw}
 .avecPhoto .lignes{display:none}
 /* La chasse aux photos */
 #cartes{position:absolute;left:4cqw;right:4cqw;top:4cqh;height:50cqh;display:flex;justify-content:center;gap:2cqw}

@@ -35,7 +35,7 @@ Règles, gains et dessin sont dans `roue.js` et `roue.css`.
 
 ## Si un téléphone lâche
 
-Le clavier du PC marche toujours : `Espace` la suite, `1` `2` `3` buzzer, `V` bon, `B` bon et il offre une bouchée, `X` faux, `L` puis un numéro pour le lait, `R` ouvrir la roue (puis `Espace` pour lancer et reprendre), `Z` annuler, `F` plein écran, `S` son, `H` réafficher le QR du présentateur dans le salon.
+Le clavier du PC marche toujours : `Espace` la suite, `1` `2` `3` buzzer, `V` bon, `B` bon et il offre une bouchée, `X` faux, `L` puis un numéro pour le lait, `P` agrandir ou réduire la photo à dater, `R` ouvrir la roue (puis `Espace` pour lancer et reprendre), `Z` annuler, `F` plein écran, `S` son, `H` réafficher le QR du présentateur dans le salon.
 
 ## Les questions
 
