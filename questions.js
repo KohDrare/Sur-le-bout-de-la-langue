@@ -10,16 +10,17 @@ const ikea = (q, f, note) => ({ cat: 'Pokémon ou IKEA ?', q, choix: ['Pokémon'
 // Un niveau « portraits » se joue au buzzer : on ne voit que le haut du crâne, la photo entière se dévoile avec la réponse.
 // cadre : la partie visible au début [gauche, haut, droite, bas], de 0 à 1.
 // perso : photo d'un proche, jamais dans ce dépôt public. Elle s'ajoute depuis la régie (Plus) et reste sur le PC. Sans elle, la question est sautée.
-// Un niveau « chasse » se joue debout : la photo de chaque joueur est cachée (cartes 1 à 3), plus une photo bonus (carte 4).
-// Rapporter la sienne vaut 5 points, n'importe quelle autre 2 points.
-const BONUS = { nom: 'Kanye West', img: 'img/qui-1.webp' }, valeurPhoto = (photo, joueur) => photo === joueur ? 5 : 2;
+// Un niveau « chasse » se joue debout : la photo de chaque joueur est cachée.
+// Rapporter la sienne vaut 5 points, celle d'un autre 2 points.
+// L'intro manche-4.mp4 annonce quatre photos : elle est débranchée en attendant d'être refaite.
+const valeurPhoto = (photo, joueur) => photo === joueur ? 5 : 2;
 const qui = (r, img, cadre, note = '') => ({ cat: 'Qui est-ce ?', q: 'Qui est-ce ?', r, img, cadre, note });
 // intro : la petite vidéo du présentateur, jouée après la bouchée. Sans fichier, la manche démarre directement.
 const NIVEAUX = [
   { nom: 'Tiède', bouchee: 'Sauce douce', titre: 'Les questions bêtes', intro: 'manche-1.mp4' },
   { nom: 'Ça chauffe', bouchee: 'Sauce piquante', manche: 'Pokémon ou IKEA ?', rafale: true, intro: 'manche-2.mp4' },
   { nom: 'Ça monte', bouchee: 'Piquant et pointe de wasabi', manche: 'Qui est-ce ?', portraits: true, intro: 'manche-3.mp4' },
-  { nom: 'Au secours', bouchee: 'Sauce forte et wasabi', manche: 'La chasse aux photos', chasse: 4, intro: 'manche-4.mp4' },
+  { nom: 'Au secours', bouchee: 'Sauce forte et wasabi', manche: 'La chasse aux photos', chasse: 3 },
   { nom: 'En feu', bouchee: 'Tout en même temps', titre: 'La finale', intro: 'manche-5.mp4' },
 ];
 const QUESTIONS = [
@@ -53,7 +54,7 @@ const QUESTIONS = [
     qui('Kanye West', 'img/qui-7.webp', [.03, 0, .97, .345], 'Toujours lui. Pas Ice Spice.'),
   ],
   [
-    { cat: 'La chasse aux photos', q: 'Ta photo : 5 points. Une autre : 2 points.', r: '' },
+    { cat: 'La chasse aux photos', q: 'Ta photo : 5 points. Celle d’un autre : 2 points.', r: '' },
   ],
   [
     { cat: 'Culture du vide', q: '', r: '', note: '' }, // place libre : sautée à l'antenne
