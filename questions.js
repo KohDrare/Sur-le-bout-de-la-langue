@@ -24,10 +24,10 @@ const qui = (r, img, cadre, note = '') => ({ cat: 'Qui est-ce ?', q: 'Qui est-ce
 // intro : la petite vidéo du présentateur, jouée après la bouchée. Sans fichier, la manche démarre directement.
 const NIVEAUX = [
   { nom: 'Tiède', bouchee: 'Sauce samouraï', titre: 'Les questions bêtes', intro: 'manche-1.mp4' },
-  { nom: 'Ça chauffe', bouchee: 'Sriracha extra piquante', manche: 'Pokémon ou IKEA ?', rafale: true, intro: 'manche-2.mp4' },
+  { nom: 'Ça chauffe', bouchee: 'Sriracha extra piquante', manche: 'Pokémon ou IKEA ?', rafale: true, intro: 'manche-2.mp4?v=2' },
   { nom: 'Ça monte', bouchee: 'Sriracha, double dose', manche: 'Qui est-ce ?', portraits: true, intro: 'manche-3.mp4' },
-  { nom: 'Au secours', bouchee: 'Tabasco Scorpion, quelques gouttes', manche: 'La chasse aux photos', chasse: 3, depart: 5 },
-  { nom: 'En feu', bouchee: 'Toutes les sauces en même temps', manche: 'Interdit de rire', rire: 2, depart: 5 },
+  { nom: 'Au secours', bouchee: 'Tabasco Scorpion, quelques gouttes', manche: 'La chasse aux photos', chasse: 3, depart: 5, intro: 'manche-4.mp4?v=2' },
+  { nom: 'En feu', bouchee: 'Toutes les sauces en même temps', manche: 'Interdit de rire', rire: 2, depart: 5, intro: 'manche-5.mp4?v=2' },
 ];
 const QUESTIONS = [
   [
