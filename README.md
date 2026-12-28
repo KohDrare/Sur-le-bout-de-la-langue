@@ -41,6 +41,10 @@ Le clavier du PC marche toujours : `Espace` la suite, `1` `2` `3` buzzer, `V` bo
 
 `questions.js` contient les questions de départ. Ce dépôt est public : les vrais dossiers sur les copains se tapent depuis la régie (Plus, puis Modifier les questions). Ils sont enregistrés sur le PC de la soirée, dans son navigateur.
 
+### Les questions à propositions
+
+L'énoncé s'affiche seul. Le présentateur affiche ensuite les propositions une par une depuis sa régie, ou avec `Espace` sur le PC. « Tout afficher » les montre d'un coup. Personne ne peut buzzer avant la dernière.
+
 ### Les manches rafale
 
 Un niveau marqué `rafale` dans `questions.js` se joue sans buzzer : chaque joueur choisit entre deux boutons sur son téléphone, puis l'image s'affiche avec la réponse. Une bonne réponse vaut 1 point, une mauvaise une bouchée. Le niveau 2 est « Pokémon ou IKEA ? », en 10 noms. Au clavier : `1` `2` `3` votent le premier choix, `4` `5` `6` le second. Les images viennent de PokeAPI et d'ikea.com, il faut donc Internet sur le PC.
