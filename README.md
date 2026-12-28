@@ -57,7 +57,7 @@ Un niveau marqué `chasse` se joue debout. Avant la soirée, le présentateur im
 
 ### Les manches portraits
 
-Un niveau marqué `portraits` se joue au buzzer. Le chrono part tout seul à chaque photo, et repart après une mauvaise réponse. La télé ne montre que le haut du crâne (`cadre`), puis la photo entière avec la réponse. Le niveau 3 est « Qui est-ce ? ». Les photos des proches (`perso`) ne vont jamais dans ce dépôt : le présentateur les ajoute depuis la régie, dans « Plus », et elles restent sur le PC de la soirée. Tant qu'une photo manque, sa question est sautée.
+Un niveau marqué `portraits` se joue au buzzer. Le chrono part tout seul à chaque photo. Une seule tentative : si celui qui buzze se trompe, il reprend une bouchée, la réponse s'affiche et personne ne marque. La télé ne montre que le haut du crâne (`cadre`), puis la photo entière avec la réponse. Le niveau 3 est « Qui est-ce ? ». Les photos des proches (`perso`) ne vont jamais dans ce dépôt : le présentateur les ajoute depuis la régie, dans « Plus », et elles restent sur le PC de la soirée. Tant qu'une photo manque, sa question est sautée.
 
 ## Comment ça communique
 
