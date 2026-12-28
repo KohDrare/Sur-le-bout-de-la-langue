@@ -141,7 +141,7 @@ const reserve={};
 function niveau(n){stop();for(const q of QUESTIONS[n])if(q.img&&!reserve[q.img]){const i=reserve[q.img]=new Image();i.src=q.img}E={...E,scene:'niveau',niv:n,qi:0,buzz:-1,rates:[],info:''};joue('niveau',n);compte=6;compter();montrer()}
 function compter(){stop();tic=setInterval(()=>{compte--;if(compte<=0){stop();joue('croque')}else if(compte<=3)joue('tic',true);montrer()},1000)}
 function poser(i){stop();E={...E,scene:'question',qi:i,etape:'lue',reste:20,buzz:-1,rates:[],info:'',votes:[null,null,null],justes:[]};joue('question');
- if(rafale()){E.etape='vote';E.reste=TEMPSR;E.info='Réponds sur ton téléphone';minuter()}montrer()}
+ if(rafale()){E.etape='vote';E.reste=TEMPSR;E.info='Réponds sur ton téléphone';minuter()}else if(NIVEAUX[E.niv].portraits)tourner();montrer()}
 function minuter(){stop();tic=setInterval(()=>{E.reste--;if(E.reste<=0)return reveler();joue('tic',E.reste<=3);montrer()},1000)}
 /* la rafale : un vote par personne, la réponse tombe quand tout le monde a répondu ou à la fin du temps */
 const jouent=()=>[0,1,2].filter(i=>E.out!==i&&(places[i]?.id||E.votes[i]!==null));
@@ -171,7 +171,7 @@ function suite(sans){
  apres()}
 function buzzer(i){if(E.roue||E.scene!=='question'||E.etape==='reponse'||E.etape==='temps'||E.etape==='vote'||E.buzz>=0||E.rates.includes(i)||E.out===i)return;retenir();stop();E.buzz=i;E.etape='buzz';E.info=`${noms[i]}, on t’écoute`;joue('buzz',i);montrer()}
 function juger(ok,offre){if(E.roue||E.buzz<0)return;retenir();const i=E.buzz;if(ok){if(!offre)E.scores[i]++;E.etape='reponse';E.info=offre?`${noms[i]} offre une bouchée à quelqu’un`:`Un point pour ${noms[i]}`;joue('bon')}
- else{E.rates=[...E.rates,i];E.buzz=-1;E.etape='lue';E.info=`${noms[i]} reprend une bouchée`;joue('faux');if([0,1,2].every(j=>E.rates.includes(j)||E.out===j)){E.etape='temps';E.info='Personne ne l’a. Tout le monde reprend une bouchée.';ACTEURS.tous('feu',E.out)}}montrer()}
+ else{E.rates=[...E.rates,i];E.buzz=-1;E.etape='lue';E.info=`${noms[i]} reprend une bouchée`;joue('faux');if([0,1,2].every(j=>E.rates.includes(j)||E.out===j)){E.etape='temps';E.info='Personne ne l’a. Tout le monde reprend une bouchée.';ACTEURS.tous('feu',E.out)}else if(NIVEAUX[E.niv].portraits)tourner()}montrer()}
 function viser(i){if(E.roue)return;if(arme){retenir();const l=arme==='lait';E.scores[i]+=l?-2:1;if(l)joue('lait',i);E.info=l?`${noms[i]} a bu du lait : 2 points en moins`:'';arme='';return montrer()}buzzer(i)}
 function annuler(){if(!pile.length)return;stop();finRoue();E=JSON.parse(pile.pop());if(E.etape==='chrono')E.etape='lue';compte=0;if(rafale()&&E.etape==='vote'){E.votes=[null,null,null];E.reste=TEMPSR;minuter()}$('logo').className='';montrer()}
 
