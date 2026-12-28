@@ -131,6 +131,9 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}[h
 #photos figure>div{height:100%;box-sizing:border-box;border-radius:2.5cqh;background:#120204;overflow:hidden;display:flex;flex-direction:column}
 #photos span{flex:1;min-height:0;overflow:hidden}#photos img{display:block;width:100%;height:100%;object-fit:cover}
 #photos figcaption{padding:1cqh .5cqw;text-align:center;font:400 min(2.2cqh,1.8cqw)/1.1 'Bowlby One',sans-serif;color:#ffd23f;white-space:nowrap}
+/* Une photo souvenir, montrée dès la question */
+#photo.souvenir{width:auto;height:42cqh}#photo.souvenir>div{padding:0;background:#120204;border-radius:3.4cqh;height:100%}#photo.souvenir #photoI{width:auto;max-width:80cqw;height:100%}
+.avecPhoto .lignes{display:none}
 /* La chasse aux photos */
 #cartes{position:absolute;left:4cqw;right:4cqw;top:4cqh;height:50cqh;display:flex;justify-content:center;gap:2cqw}
 .carteP{height:100%;width:calc(50cqh*2/3);border-radius:3cqh;padding:.7cqh}.carteP>div{position:relative;overflow:hidden;border-radius:2.4cqh;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#a5131d,#3a070c)}

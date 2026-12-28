@@ -11,6 +11,7 @@ const ikea = (q, f, note) => ({ cat: 'Pokémon ou IKEA ?', q, choix: ['Pokémon'
 // Un niveau « portraits » se joue au buzzer : on ne voit que le haut du crâne, la photo entière se dévoile avec la réponse.
 // cadre : la partie visible au début [gauche, haut, droite, bas], de 0 à 1.
 // perso : photo d'un proche, jamais dans ce dépôt public. Elle s'ajoute depuis la régie (Plus) et reste sur le PC. Sans elle, la question est sautée.
+// montree : la photo est affichée dès la question, sur toutes les manches au buzzer.
 // Un niveau « chasse » se joue debout : la photo de chaque joueur est cachée.
 // Rapporter la sienne vaut 5 points, celle d'un autre 2 points.
 // L'intro manche-4.mp4 annonce quatre photos : elle est débranchée en attendant d'être refaite.
@@ -39,6 +40,7 @@ const QUESTIONS = [
     { cat: 'Brainrot', q: 'Trois vrais italian brainrot, un faux. Lequel n’existe pas ?', choix: ['Rhino Toasterino', 'Svinino Bombondino', 'Tacchino Lavatrino', 'Piccione Macchina'], r: 'Tacchino Lavatrino', note: 'Le dindon machine à laver n’existe pas. Le cochon grenade, si.', imgs: [['Rhino Toasterino', ROT('rhino-toasterino')], ['Svinino Bombondino', ROT('svinino-bombondino')], ['Piccione Macchina', 'https://yumcut.com/brainrot-data/piccione-macchina/original/prepared.webp', 1.4, '50% 52%']] },
     { cat: 'Brainrot', q: 'Mon premier est mon deuxième. Mon deuxième est mon troisième. Mon troisième est mon premier. Mon quatrième n’a rien demandé. Mon tout a une batte en bois.', r: 'Tung Tung Tung Sahur' },
     { cat: 'Brainrot', q: 'Prends le nombre de Tung dans Tung Tung Tung Sahur. Ajoute le nombre de ginz dans un paquet classique, puis le prix d’un gramme de beuh. Enlève le tout de 100. Combien ?', r: '67', note: '3 + 20 + 10 = 33, et 100 − 33 = 67. Six-seven.' },
+    { cat: 'Dossier', q: 'De quand date cette photo ?', choix: ['17 mars 2024', '7 février 2023', '7 janvier 2023', '7 février 2024'], r: '7 janvier 2023', note: 'Ça fait ± 4 ans…', perso: 'Nous quatre', montree: true },
   ],
   [
     ikea('TROFAST', 'trofast-bureau-avec-boites-de-rangement-pin-teinte-blanc-clair-blanc-bleu-clair__1458108_pe992890', 'Un rangement pour enfants.'),

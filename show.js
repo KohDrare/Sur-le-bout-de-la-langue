@@ -8,7 +8,7 @@ const nomDe=i=>places[i]?.nom||PERSOS[i].nom;let noms=[0,1,2].map(nomDe);
 /* les photos des proches, envoyées par la régie : gardées sur ce PC seulement */
 let photos={};try{photos=JSON.parse(localStorage.getItem('sbl-photos'))||{}}catch{}
 const image=Q=>Q.img||photos[Q.perso]||'';
-const qs=n=>NIVEAUX[n].rafale||NIVEAUX[n].chasse||NIVEAUX[n].rire?QUESTIONS[n]:NIVEAUX[n].portraits?QUESTIONS[n].filter(image):QUESTIONS[n].map((q,i)=>({...q,...(retouches[n+'-'+i]?{note:'',...retouches[n+'-'+i]}:{})})).filter(q=>q.q.trim());
+const qs=n=>NIVEAUX[n].rafale||NIVEAUX[n].chasse||NIVEAUX[n].rire?QUESTIONS[n]:NIVEAUX[n].portraits?QUESTIONS[n].filter(image):QUESTIONS[n].map((q,i)=>({...q,...(retouches[n+'-'+i]?{note:'',...retouches[n+'-'+i]}:{})})).filter(q=>q.q.trim()&&(!q.perso||image(q)));
 const neuf=()=>({scene:'titre',niv:0,qi:0,etape:'lue',reste:20,buzz:-1,rates:[],scores:[0,0,0],out:-1,info:'',votes:[null,null,null],justes:[],trouve:[],duree:0,vies:[],arret:-1,alerte:-1});
 /* une manche rafale : pas de buzzer, chacun répond sur son téléphone */
 const rafale=()=>!E.roue&&E.scene==='question'&&!!NIVEAUX[E.niv].rafale,TEMPSR=10;
@@ -96,8 +96,8 @@ function dessiner(){
   txt('bandeau',Q.q.replace(/ ([?!:»])/g,'\u00a0$1').replace(/« /g,'«\u00a0'));if(vueQ!==cle){vueQ=cle;anime($('qBande'),'va')}
   const cl=cle+fini+Q.r+ch;if(barres!==cl){barres=cl;$('choix').className=ch.length?'deux'+(ch.length>2?' quatre':'')+(NIVEAUX[E.niv].rafale?' duel':''):'une';$('choix').replaceChildren(...(ch.length?ch.map((c,i)=>barre(c,NIVEAUX[E.niv].rafale?'':'ABCD'[i],fini?(c===Q.r?'bon':'non'):'')):fini&&Q.r?[barre(Q.r,'','bon')]:[]))}
   txt('info',[E.info,fini&&Q.note].filter(Boolean).join(' · '));scores();chrono();ajuster();
-  galerie(fini&&Q.imgs||[],cle);$('question').classList.toggle('devoile',!!Q.cadre&&fini);if(N.rire)visages();else cartes(N.chasse);departs();if(Q.cadre)return portrait(Q,fini,cle),realiser();
-  const ph=$('photo'),im=fini&&Q.img||'';if(ph.classList.contains('cadre')){ph.className='or';$('photoI').style='';$('photoI').parentNode.style='';ph.hidden=true;ph.dataset.src=''}if((ph.dataset.src||'')!==im){ph.dataset.src=im;ph.hidden=true;if(im){const v=$('photoI');v.onload=()=>{if(ph.dataset.src===im){ph.hidden=false;anime(ph,'va')}};v.onerror=()=>ph.hidden=true;v.alt=Q.q;v.src=im}}}
+  galerie(fini&&Q.imgs||[],cle);$('question').classList.toggle('avecPhoto',!!Q.montree);$('question').classList.toggle('devoile',!!Q.cadre&&fini);if(N.rire)visages();else cartes(N.chasse);departs();if(Q.cadre)return portrait(Q,fini,cle),realiser();
+  const ph=$('photo'),im=(fini||Q.montree)&&image(Q)||'';ph.classList.toggle('souvenir',!!Q.montree);if(ph.classList.contains('cadre')){ph.className='or';$('photoI').style='';$('photoI').parentNode.style='';ph.hidden=true;ph.dataset.src=''}if((ph.dataset.src||'')!==im){ph.dataset.src=im;ph.hidden=true;if(im){const v=$('photoI');v.onload=()=>{if(ph.dataset.src===im){ph.hidden=false;anime(ph,'va')}};v.onerror=()=>ph.hidden=true;v.alt=Q.q;v.src=im}}}
  else{vueQ='';departs()}
  if(E.scene==='sortie')dessineSortie();
  if(E.scene==='podium')dessinePodium();
