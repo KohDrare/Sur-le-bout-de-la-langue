@@ -28,7 +28,7 @@ const QUESTIONS = [
     { cat: 'Culture du vide', q: 'Laquelle de ces recettes a vraiment existé sur TikTok ?', choix: ['Le café à la harissa', 'Le tiramisu au Babybel'], r: 'Le café à la harissa' },
     { cat: 'Dossier', q: 'Qui de vous trois s’endormirait le premier à un mariage ?', r: 'La table vote', note: 'Le désigné reprend une bouchée.' },
     { cat: 'Dossier', q: 'Qui de vous trois a l’historique de recherche le plus gênant ?', r: 'La table vote', note: 'Le désigné reprend une bouchée.' },
-    { cat: 'Brainrot', q: 'Au musée : « Danseuse classique. Sa tête est une tasse de café. » De qui parle la notice ?', r: 'Ballerina Cappuccina' },
+    { cat: 'Brainrot', q: 'Quel jeu a rendu le mot « sus » célèbre dans le monde entier ?', r: 'Among Us', note: 'Le mot existait déjà : la police britannique l’utilisait pour « suspect ».' },
   ],
   [
     { cat: 'Culture du vide', q: 'Quel fruit, scotché à un mur, s’est vendu 6,2 millions de dollars en 2024 ?', r: 'Une banane', note: 'L’acheteur l’a mangée.' },
