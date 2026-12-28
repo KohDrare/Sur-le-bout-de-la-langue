@@ -32,15 +32,15 @@ const NIVEAUX = [
 ];
 const QUESTIONS = [
   [
-    { cat: 'Culture du vide', q: 'Qu’est-ce qui a duré le plus longtemps : le naufrage du Titanic ou le film ?', r: 'Le film', note: 'Environ 2 h 40 pour le naufrage, 3 h 14 pour le film.' },
-    { cat: 'Culture du vide', q: 'Qu’est-ce qui coûte le plus cher ?', choix: ['Une Galaxie sur TikTok', '800 V-Bucks'], r: 'Une Galaxie sur TikTok', note: 'Entre 11 et 15 euros, contre 8,99 euros.' },
-    { cat: 'Brainrot', q: 'Quel jeu a rendu le mot « sus » célèbre dans le monde entier ?', r: 'Among Us', note: 'Le mot existait déjà : la police britannique l’utilisait pour « suspect ».' },
-    { cat: 'Culture du vide', q: 'Trois vrais villages français, un faux. Lequel n’existe pas ?', choix: ['Arnac-la-Poste', 'Poil', 'Trécon', 'Moncul-sur-Mer'], r: 'Moncul-sur-Mer', note: 'Les trois autres existent vraiment.' },
-    { cat: 'Culture du vide', q: 'Qu’est-ce qui pèse le plus lourd ?', choix: ['Teddy Riner', '5 000 nuggets'], r: 'Teddy Riner', note: '5 000 nuggets pèsent environ 80 kilos.' },
-    { cat: 'Brainrot', q: 'Trois vrais italian brainrot, un faux. Lequel n’existe pas ?', choix: ['Rhino Toasterino', 'Svinino Bombondino', 'Tacchino Lavatrino', 'Piccione Macchina'], r: 'Tacchino Lavatrino', note: 'Le dindon machine à laver n’existe pas. Le cochon grenade, si.', imgs: [['Rhino Toasterino', ROT('rhino-toasterino')], ['Svinino Bombondino', ROT('svinino-bombondino')], ['Piccione Macchina', 'https://yumcut.com/brainrot-data/piccione-macchina/original/prepared.webp', 1.4, '50% 52%']] },
+    { cat: 'Culture du vide', q: 'Parlons du Titanic. Qu’est-ce qui a duré le plus longtemps : le naufrage, ou le film ?', r: 'Le film', note: 'Environ 2 h 40 pour le naufrage, 3 h 14 pour le film.' },
+    { cat: 'Culture du vide', q: 'Entre ces deux achats indispensables, lequel coûte le plus cher ?', choix: ['Une Galaxie sur TikTok', '800 V-Bucks'], r: 'Une Galaxie sur TikTok', note: 'Entre 11 et 15 euros, contre 8,99 euros.' },
+    { cat: 'Brainrot', q: 'Quel jeu vidéo a rendu le mot « sus » célèbre dans le monde entier ?', r: 'Among Us', note: 'Le mot existait déjà : la police britannique l’utilisait pour « suspect ».' },
+    { cat: 'Culture du vide', q: 'Parmi ces quatre villages français, lequel n’existe pas ?', choix: ['Arnac-la-Poste', 'Poil', 'Trécon', 'Moncul-sur-Mer'], r: 'Moncul-sur-Mer', note: 'Les trois autres existent vraiment.' },
+    { cat: 'Culture du vide', q: 'Sur la balance, lequel pèse le plus lourd ?', choix: ['Teddy Riner', '5 000 nuggets'], r: 'Teddy Riner', note: '5 000 nuggets pèsent environ 80 kilos.' },
+    { cat: 'Brainrot', q: 'Parmi ces quatre italian brainrot, lequel n’existe pas ?', choix: ['Rhino Toasterino', 'Svinino Bombondino', 'Tacchino Lavatrino', 'Piccione Macchina'], r: 'Tacchino Lavatrino', note: 'Le dindon machine à laver n’existe pas. Le cochon grenade, si.', imgs: [['Rhino Toasterino', ROT('rhino-toasterino')], ['Svinino Bombondino', ROT('svinino-bombondino')], ['Piccione Macchina', 'https://yumcut.com/brainrot-data/piccione-macchina/original/prepared.webp', 1.4, '50% 52%']] },
     { cat: 'Brainrot', q: 'Mon premier est mon deuxième. Mon deuxième est mon troisième. Mon troisième est mon premier. Mon quatrième n’a rien demandé. Mon tout a une batte en bois.', r: 'Tung Tung Tung Sahur' },
     { cat: 'Brainrot', q: 'Prends le nombre de Tung dans Tung Tung Tung Sahur. Ajoute le nombre de ginz dans un paquet classique, puis le prix d’un gramme de beuh. Enlève le tout de 100. Combien ?', r: '67', note: '3 + 20 + 10 = 33, et 100 − 33 = 67. Six-seven.' },
-    { cat: 'Dossier', q: 'De quand date cette photo ?', choix: ['17 mars 2024', '7 février 2023', '7 janvier 2023', '7 février 2024'], r: '7 janvier 2023', note: 'Ça fait ± 4 ans…', perso: 'Nous quatre', montree: true },
+    { cat: 'Dossier', q: 'Regardez bien cette photo. De quand date-t-elle ?', choix: ['17 mars 2024', '7 février 2023', '7 janvier 2023', '7 février 2024'], r: '7 janvier 2023', note: 'Ça fait ± 4 ans…', perso: 'Nous quatre', montree: true },
   ],
   [
     ikea('TROFAST', 'trofast-bureau-avec-boites-de-rangement-pin-teinte-blanc-clair-blanc-bleu-clair__1458108_pe992890', 'Un rangement pour enfants.'),

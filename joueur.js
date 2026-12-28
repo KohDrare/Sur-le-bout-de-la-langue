@@ -56,6 +56,7 @@ function peindre(){$('duel').hidden=true;$('casino').hidden=!S.roue;$('buzzer').
  if(S.scene==='titre'){c=S.part?'attend':'pret';t=S.part?'Ça commence !':'Teste ton buzzer'}
  else if(S.out===moi&&S.scene!=='podium')t='Éliminé. Prépare leur bouchée !';
  else if(S.scene==='niveau')t=S.intro?'Écoute le présentateur':S.compte>0?`On croque dans ${Math.min(5,S.compte)}`:'Croque !';
+ else if(q&&S.etape==='enonce')t='Attends les propositions…';
  else if(ouvert){c='pret';t='Buzze !'}
  else if(q&&S.buzz===moi){c='main';t=S.etape==='reponse'?'Bravo !':'À toi !'}
  else if(q&&S.etape==='buzz')t=`${S.noms[S.buzz]} a la main`;

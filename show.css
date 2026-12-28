@@ -70,7 +70,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}[h
 @keyframes bat{to{transform:scale(1.13)}}
 #choix{display:grid;gap:2cqw}#choix.deux{grid-template-columns:1fr 1fr}#choix.une{justify-content:center}
 .barre{border-radius:6cqh;height:9.4cqh;animation:ouvre .5s .25s cubic-bezier(.2,.9,.2,1) both}.barre+.barre{animation-delay:.4s}
-.barre>div{display:flex;align-items:center;gap:1.4cqw;padding:0 2.4cqw;font-size:min(4.4cqh,2.7cqw);line-height:1.02}
+.barre.cache{opacity:0;animation:none}#choix .barre:not(.cache){animation-delay:0s}.barre>div{display:flex;align-items:center;gap:1.4cqw;padding:0 2.4cqw;font-size:min(4.4cqh,2.7cqw);line-height:1.02}
 .deux .barre.long>div{font-size:min(3.7cqh,2.2cqw)}
 .barre b{font:400 1em/1 var(--titre);color:var(--jaune)}
 .une .barre{padding-left:.45cqh}.une .barre>div{padding:0 4.4cqw;font-size:min(5.2cqh,3.2cqw);justify-content:center;text-align:center}
