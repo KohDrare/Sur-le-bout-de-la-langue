@@ -7,13 +7,13 @@
 <meta name="theme-color" content="#120204">
 <meta name="robots" content="noindex">
 <link rel="icon" href="img/langue-3.webp">
-<link rel="stylesheet" href="polices/polices.css?v=8">
-<link rel="stylesheet" href="telephone.css?v=8">
-<link rel="stylesheet" href="roue.css?v=8">
+<link rel="stylesheet" href="polices/polices.css?v=9">
+<link rel="stylesheet" href="telephone.css?v=9">
+<link rel="stylesheet" href="roue.css?v=9">
 </head>
 <body>
 <main id="app" class="joueur">
-<section id="entree"><img class="logo" src="img/logo.webp" alt="Sur le bout de la langue"><form id="form"><fieldset id="qui"><legend>Tu es qui ?</legend></fieldset><label>Ton nom<input id="nom" maxlength="14" autocomplete="off" enterkeyhint="go" required></label><label id="lCode">Code affiché sur la télé<input id="code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label><button class="gros">Prendre ma place</button></form><p id="mot" role="status"></p><div id="reprendre"></div></section>
+<section id="entree"><img class="logo" src="img/logo.webp" alt="Sur le bout de la langue"><form id="form"><label id="lCode">Code affiché sur la télé<input id="code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><fieldset id="qui"><legend>Touche ton prénom</legend></fieldset></form><p id="mot" role="status"></p></section>
 <section id="jeu" hidden><header><b id="moi"></b><span id="pts"></span></header><p id="dit" role="status"></p>
 <button id="buzzer" aria-label="Buzzer"><i></i></button>
 <div id="casino" hidden></div>
@@ -22,9 +22,9 @@
 <div id="reseau" role="status" hidden>Connexion…</div>
 </main>
 <script src="lib/mqtt.min.js"></script>
-<script src="reseau.js?v=8"></script>
+<script src="reseau.js?v=9"></script>
 <script>const PERSOS=[{id:"jnoun",nom:"Le Jnoun"},{id:"nateh",nom:"Nateh"},{id:"carlo",nom:"Carlo"}]</script>
-<script src="roue.js?v=8"></script>
-<script src="joueur.js?v=8"></script>
+<script src="roue.js?v=9"></script>
+<script src="joueur.js?v=9"></script>
 </body>
 </html>

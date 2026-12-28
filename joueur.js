@@ -3,11 +3,11 @@ const $=i=>document.getElementById(i),app=$('app'),CLE='sbl-joueur';
 let M={};try{M=JSON.parse(localStorage.getItem(CLE))||{}}catch{}
 M.id||=alea(12);const garde=()=>{try{localStorage.setItem(CLE,JSON.stringify(M))}catch{}};
 const propre=s=>s.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5),lien=propre(location.hash.slice(1).split('.')[0]);
-let R=null,S=null,moi=-1,ecart=0,rtt=1e9,place,dernier=0,avant='',A,tv=0;
-$('nom').value=M.nom||'';$('code').value=lien||M.code||'';$('lCode').hidden=lien.length===5;
-/* chacun prend son personnage : il décide du pupitre et de l'animation du buzz */
+let R=null,S=null,moi=-1,ecart=0,rtt=1e9,dernier=0,avant='',A,tv=0;
+$('code').value=lien||M.code||'';$('lCode').hidden=lien.length===5;
+/* chacun touche son prénom. On ne montre pas les personnages ici : ils sont révélés à la télé */
 const qui=()=>[...$('qui').querySelectorAll('button')].forEach((b,i)=>b.setAttribute('aria-pressed',M.perso===i));
-PERSOS.forEach((p,i)=>{const b=document.createElement('button'),im=new Image(),t=document.createElement('span');b.type='button';im.src=`img/perso-${p.id}-visage.webp`;im.alt='';t.textContent=p.nom;b.append(im,t);b.onclick=()=>{const v=$('nom').value.trim();M.perso=i;if(!v||PERSOS.some(q=>q.nom===v))$('nom').value=p.nom;qui()};$('qui').append(b)});qui();
+PERSOS.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.textContent=p.nom;b.onclick=()=>{M.perso=i;qui();entrer()};$('qui').append(b)});
 const mot=t=>$('mot').textContent=t;
 
 /* petits retours : vibration et son dans le téléphone */
@@ -16,19 +16,20 @@ const bip=(f,d=.12,v=.25)=>{try{const o=A.createOscillator(),g=A.createGain();o.
 const veille=()=>navigator.wakeLock?.request('screen').catch(()=>{});
 const flash=()=>{app.classList.remove('flash');app.offsetWidth;app.classList.add('flash')};
 
-async function entrer(p){place=p;M.nom=$('nom').value.trim();M.code=lien||propre($('code').value);if(!Number.isInteger(M.perso))return mot('Choisis ton personnage.');if(!M.nom||M.code.length!==5)return mot('Il faut ton nom et les 5 caractères du code.');garde();mot('Je cherche la partie…');$('reprendre').replaceChildren();
+async function entrer(){M.code=lien||propre($('code').value);if(M.code.length!==5)return mot('Tape d’abord les 5 caractères du code.');garde();mot('Je cherche la partie…');
  try{A||=new (window.AudioContext||webkitAudioContext)();A.resume()}catch{}veille();
  if(R&&R.code!==M.code){R.fin();R=null}
- if(!R){const code=M.code;R=await Reseau({code,canaux:['jeu>tous'],recu,etat:n=>{$('reseau').hidden=n>0;if(n)salut()}});R.code=code}
- salut();setTimeout(()=>{if(moi<0&&!$('reprendre').children.length)mot('Pas de réponse. Vérifie le code et que la télé est allumée.')},7000)}
-const salut=()=>{if(!R||!M.nom)return;R.sur('jeu>tv',{t:'rejoindre',id:M.id,nom:M.nom,perso:M.perso,place});heure()};
+ if(!R){const code=M.code;R=await Reseau({code,canaux:['jeu>tous'],recu,etat:n=>{$('reseau').hidden=n>0||$('form').hidden;if(n)salut()}});R.code=code}
+ salut();setTimeout(()=>{if(moi<0&&$('mot').textContent.startsWith('Je cherche'))mot('Pas de réponse. Vérifie le code et que la télé est allumée.')},7000)}
+const salut=()=>{if(!R||!Number.isInteger(M.perso))return;R.sur('jeu>tv',{t:'rejoindre',id:M.id,perso:M.perso});heure()};
 const heure=()=>R?.dire('jeu>tv',{t:'heure',v:VERSION,id:M.id,a:Date.now()});
 setInterval(()=>{if(moi>=0)heure();if(R&&tv)$('reseau').hidden=Date.now()-tv<13000},4000);
 
 function recu(_,o){tv=Date.now();
  if(o.t==='heure'){if(o.id!==M.id)return;const n=Date.now(),d=n-o.a;if(d<rtt*1.2){rtt=Math.min(rtt,d);ecart=o.tv-(o.a+d/2)}return}
- if(o.t==='plein'&&o.id===M.id){mot('Les 3 places sont prises.');$('reprendre').replaceChildren(...o.libres.map((n,i)=>{if(!n)return '';const b=document.createElement('button');b.textContent='Reprendre la place de '+n;b.onclick=()=>entrer(i);return b}));return}
- if(o.t!=='etat'||S&&o.h<S.h)return;S=o;aJour(o.v);const etais=moi;moi=o.ids.indexOf(M.id);if(moi<0&&etais>=0){mot('Tu n’es plus dans la partie.');$('entree').hidden=false;$('jeu').hidden=true;return}if(moi>=0){place=undefined;peindre()}}
+ if(o.t==='pris'){if(o.id===M.id)mot(`${o.nom} est déjà pris. Si c’est toi, réessaie dans 15 secondes.`);return}
+ if(o.t==='fin'){R?.fin();R=null;S=null;moi=-1;tv=0;$('reseau').hidden=true;$('jeu').hidden=true;$('entree').hidden=false;$('form').hidden=true;app.className='joueur';return mot('Nouvelle émission. Scanne le nouveau QR sur la télé.')}
+ if(o.t!=='etat'||S&&o.h<S.h)return;S=o;aJour(o.v);const etais=moi;moi=o.ids.indexOf(M.id);if(moi<0&&etais>=0){mot('Tu n’es plus dans la partie.');$('entree').hidden=false;$('jeu').hidden=true;return}if(moi>=0)peindre()}
 
 /* la roue : le buzzer laisse la place au tapis */
 let phase='',envoi=0,nMise=0;
@@ -82,7 +83,8 @@ let secoue=false,g=null;
 const choc=e=>{const a=e.acceleration,b=e.accelerationIncludingGravity;let f;if(a&&a.x!==null)f=Math.hypot(a.x,a.y,a.z);else if(b&&b.x!==null){const v=[b.x,b.y,b.z];f=g?Math.hypot(...v.map((x,i)=>x-g[i])):0;g=g?g.map((x,i)=>x*.8+v[i]*.2):v}else return;if(f>17)buzz()};
 $('secoue').onclick=async()=>{if(secoue){secoue=false;removeEventListener('devicemotion',choc)}else{try{if(window.DeviceMotionEvent?.requestPermission&&await DeviceMotionEvent.requestPermission()!=='granted')throw 0;if(!window.DeviceMotionEvent)throw 0;secoue=true;addEventListener('devicemotion',choc)}catch{$('secoue').textContent='Mouvement refusé par le téléphone';return}}$('secoue').setAttribute('aria-pressed',secoue);$('secoue').textContent=secoue?'Secoue pour buzzer : activé':'Buzzer en secouant'};
 $('partir').onclick=()=>{if($('partir').textContent==='Quitter'){$('partir').textContent='Sûr ?';setTimeout(()=>$('partir').textContent='Quitter',2500);return}R.sur('jeu>tv',{t:'partir',id:M.id});$('partir').textContent='Quitter'};
-$('form').onsubmit=e=>{e.preventDefault();document.activeElement?.blur();entrer()};
+$('form').onsubmit=e=>{e.preventDefault();document.activeElement?.blur()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&moi>=0){veille();salut()}});
-if(M.nom&&Number.isInteger(M.perso)&&M.code&&M.code===lien)entrer();
+addEventListener('hashchange',()=>location.reload());
+qui();if(Number.isInteger(M.perso)&&M.code&&M.code===lien)entrer();
 }

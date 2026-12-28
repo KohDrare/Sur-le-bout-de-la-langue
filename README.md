@@ -3,14 +3,15 @@
 Un jeu télé maison à trois joueurs : un quiz où l'on mange de plus en plus piquant.
 
 - **Le PC** (`index.html`) affiche le show. Rien à y toucher pendant la partie.
-- **Les joueurs** scannent le QR code : choisissent leur personnage, et leur téléphone devient leur buzzer (`joueur.html`). Les personnages et leurs animations sont dans `personnages.js`.
+- **Les joueurs** scannent le QR code et touchent leur prénom : leur téléphone devient leur buzzer (`joueur.html`). Les personnages et leurs animations sont dans `personnages.js`.
 - **Le présentateur** scanne en premier : son téléphone devient la régie (`hote.html`), avec les réponses, les points et les questions.
 
 ## Le soir du jeu
 
-1. Ouvre la page sur le PC branché à la télé, puis clique sur « Allumer le plateau ».
+1. Ouvre la page sur le PC branché à la télé, puis clique sur « Allumer le plateau ». S'il reste une émission d'avant sur ce PC, la page propose « Nouvelle émission » (nouveau code, zéro point, personne à bord) ou « Reprendre l'émission ». Les questions modifiées et les photos ajoutées sont gardées dans les deux cas.
 2. Le présentateur scanne le premier QR code.
 3. Les trois joueurs scannent le suivant et testent leur buzzer.
+   Les personnages restent cachés, sur la télé comme sur les téléphones, jusqu'à la bande-annonce.
 4. Le présentateur lance l'émission depuis son téléphone : la bande-annonce (`intro.mp4`) passe, puis le jeu démarre. Le bouton de la régie permet de la passer, et « Plus » de lancer sans elle.
 
 Tout le monde a besoin d'Internet (Wi-Fi ou 4G), pas forcément du même réseau.

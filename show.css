@@ -36,10 +36,10 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}[h
 #code{font:400 min(5.4cqh,4.4cqw)/1 var(--titre);color:var(--jaune);letter-spacing:.12em;margin:1.2cqh 0 0 .12em}
 #carte.hote>div{background:linear-gradient(#5c2a06,#2a0f02)}
 #places{position:absolute;left:8cqw;right:8cqw;bottom:6cqh;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2cqw}
-#places .j{height:9cqh;border-radius:5cqh;font-size:min(4.2cqh,3cqw);opacity:.6}#places .j.la{opacity:1;background:var(--laque)}#places .j.la.rate{opacity:.55}#places .j.main{animation:coup .5s}
+#places .j{height:9cqh;border-radius:5cqh;font-size:min(4.2cqh,3cqw);opacity:.6}#places .j.la{opacity:1;background:var(--laque)}#places .j.la.rate{opacity:.55}#places .j.main{animation:coup .5s;color:#fff}#places .j.main b{color:var(--jaune)}
 @keyframes coup{25%{transform:scale(1.09);filter:brightness(1.9)}}
 .part #carte,.part #places,.eteint #carte,.eteint #places{display:none}
-#allume{position:absolute;inset:0;z-index:6;display:grid;place-items:end center;padding-bottom:7cqh}#lancer{font-size:max(17px,3.6cqh);padding:.7em 1.8em}
+#allume{position:absolute;inset:0;z-index:6;display:flex;justify-content:center;align-items:flex-end;gap:2cqw;padding-bottom:7cqh}#reprise{font-size:max(15px,2.7cqh);line-height:1.15;padding:.6em 1.6em;border:.3cqh solid #ffc22e;border-radius:99px;background:#2a0508e6;color:#ffe7bd}#reprise small{display:block;font-size:.72em;color:#ffb35c}#lancer{font-size:max(17px,3.6cqh);padding:.7em 1.8em}
 #reseau{position:absolute;right:2cqw;top:2cqh;z-index:7;background:#120204e6;border-radius:99px;padding:.6em 1.2em;font-size:max(13px,2cqh);color:#ffd98a}
 
 #niveau::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 26% 40%,#ff6a1a40,#0000 45%),#120204a8}
@@ -111,7 +111,6 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}[h
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 #film{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;z-index:4}
-#places .face{height:11cqh;margin:-2.6cqh 0 -.4cqh -1cqh}#places .j:not(.la) .face{filter:grayscale(1) brightness(.6)}
 
 /* la rafale : l'image tombe avec la réponse */
 #photo{position:absolute;left:50%;top:3cqh;margin:0;width:min(56cqh,60cqw);height:46cqh;translate:-50% 0;border-radius:4cqh;padding:.7cqh;z-index:1}#photo>div{background:#fff;padding:2cqh;display:grid;place-items:center;overflow:hidden}
