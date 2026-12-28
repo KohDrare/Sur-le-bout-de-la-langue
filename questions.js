@@ -10,12 +10,13 @@ const ikea = (q, f, note) => ({ cat: 'Pokémon ou IKEA ?', q, choix: ['Pokémon'
 // Un niveau « portraits » se joue au buzzer : on ne voit que le haut du crâne, la photo entière se dévoile avec la réponse.
 // cadre : la partie visible au début [gauche, haut, droite, bas], de 0 à 1.
 // perso : photo d'un proche, jamais dans ce dépôt public. Elle s'ajoute depuis la régie (Plus) et reste sur le PC. Sans elle, la question est sautée.
+// Un niveau « chasse » se joue debout : des photos imprimées sont cachées, numérotées au dos. Le premier qui en rapporte une marque le point.
 const qui = (r, img, cadre, note = '') => ({ cat: 'Qui est-ce ?', q: 'Qui est-ce ?', r, img, cadre, note });
 const NIVEAUX = [
   { nom: 'Tiède', bouchee: 'Sauce douce' },
   { nom: 'Ça chauffe', bouchee: 'Sauce piquante', manche: 'Pokémon ou IKEA ?', rafale: true },
   { nom: 'Ça monte', bouchee: 'Piquant et pointe de wasabi', manche: 'Qui est-ce ?', portraits: true },
-  { nom: 'Au secours', bouchee: 'Sauce forte et wasabi' },
+  { nom: 'Au secours', bouchee: 'Sauce forte et wasabi', manche: 'La chasse aux photos', chasse: 4 },
   { nom: 'En feu', bouchee: 'Tout en même temps' },
 ];
 const QUESTIONS = [
@@ -49,11 +50,7 @@ const QUESTIONS = [
     qui('Kanye West', 'img/qui-7.webp', [.03, 0, .97, .345], 'Toujours lui. Pas Ice Spice.'),
   ],
   [
-    { cat: 'Culture du vide', q: 'Quel fruit, scotché à un mur, s’est vendu 6,2 millions de dollars en 2024 ?', r: 'Une banane', note: 'L’acheteur l’a mangée.' },
-    { cat: 'Brainrot', q: 'Comment s’appelle le requin en baskets ?', r: 'Tralalero Tralala' },
-    { cat: 'Dossier', q: 'Qui de vous trois enverrait « tu me manques » à la mauvaise personne ?', r: 'La table vote', note: 'Le désigné reprend une bouchée.' },
-    { cat: 'Dossier', q: 'Qui de vous trois tiendrait le moins longtemps sans son téléphone ?', r: 'La table vote', note: 'Le désigné reprend une bouchée.' },
-    { cat: 'Culture du vide', q: '', r: '', note: '' }, // place libre : sautée à l'antenne
+    { cat: 'La chasse aux photos', q: '4 photos sont cachées ici. Trouvez-les.', r: '' },
   ],
   [
     { cat: 'Culture du vide', q: '', r: '', note: '' }, // place libre : sautée à l'antenne

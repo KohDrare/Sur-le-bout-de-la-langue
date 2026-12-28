@@ -40,6 +40,10 @@ Le clavier du PC marche toujours : `Espace` la suite, `1` `2` `3` buzzer, `V` bo
 
 Un niveau marqué `rafale` dans `questions.js` se joue sans buzzer : chaque joueur choisit entre deux boutons sur son téléphone, puis l'image s'affiche avec la réponse. Une bonne réponse vaut 1 point, une mauvaise une bouchée. Le niveau 2 est « Pokémon ou IKEA ? », en 10 noms. Au clavier : `1` `2` `3` votent le premier choix, `4` `5` `6` le second. Les images viennent de PokeAPI et d'ikea.com, il faut donc Internet sur le PC.
 
+### La chasse aux photos
+
+Un niveau marqué `chasse` se joue debout. Avant la soirée, le présentateur imprime les photos, écrit leur numéro au dos et les cache. La télé montre une carte par photo. Un joueur qui en trouve une la rapporte : le présentateur touche « Photo 2 trouvée », puis son nom, il marque 1 point et la carte se retourne. À la fin, ceux qui n'ont rien trouvé reprennent une bouchée. Les photos peuvent être ajoutées depuis la régie (Plus, « Ajouter les photos ») pour s'afficher à la télé : elles restent sur le PC. Au clavier : `1` `2` `3` donnent la prochaine photo au joueur.
+
 ### Les manches portraits
 
 Un niveau marqué `portraits` se joue au buzzer. Le chrono part tout seul à chaque photo, et repart après une mauvaise réponse. La télé ne montre que le haut du crâne (`cadre`), puis la photo entière avec la réponse. Le niveau 3 est « Qui est-ce ? ». Les photos des proches (`perso`) ne vont jamais dans ce dépôt : le présentateur les ajoute depuis la régie, dans « Plus », et elles restent sur le PC de la soirée. Tant qu'une photo manque, sa question est sautée.

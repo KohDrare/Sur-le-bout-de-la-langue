@@ -66,6 +66,7 @@ function peindre(){$('duel').hidden=true;$('casino').hidden=!S.roue;$('buzzer').
  const vote=S.raf&&S.etape==='vote'&&S.out!==moi,fait=choisi!==null||S.raf?.a[moi];$('duel').hidden=!vote;$('buzzer').hidden=!!vote;
  if(vote){c='attend';t=fait?'C’est noté':'Réponds !';[...$('duel').children].forEach((b,i)=>{b.textContent=S.raf.choix[i];b.disabled=!!fait;b.setAttribute('aria-pressed',choisi===i)})}
  else if(S.raf&&S.etape==='reponse'&&S.out!==moi){if(S.raf.justes.includes(moi)){c='main';t='Bien vu !'}else t='Raté, une bouchée !'}
+ if(S.chasse){const k=S.chasse.filter(p=>p===moi).length;if(S.etape==='chasse'){c='pret';t=k?`${k} trouvée${k>1?'s':''}. Continue !`:'Fouille ! Buzze si tu en as une'}else{c=k?'main':'attend';t=k?`${k} photo${k>1?'s':''} !`:'Raté, une bouchée !'}}
  $('dit').textContent=t;app.className='joueur '+c;
  const n=c+t;if(n!==avant){if(c==='main'){vibre([80,50,160]);bip(880,.25);flash()}else if(t.startsWith('Raté')){vibre(400);bip(130,.4)}else if(t==='Buzze !'&&!avant.includes('Buzze'))vibre(30);avant=n}}
 
