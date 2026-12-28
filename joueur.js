@@ -59,7 +59,7 @@ function peindre(){$('duel').hidden=true;$('casino').hidden=!S.roue;$('buzzer').
  else if(ouvert){c='pret';t='Buzze !'}
  else if(q&&S.buzz===moi){c='main';t=S.etape==='reponse'?'Bravo !':'À toi !'}
  else if(q&&S.etape==='buzz')t=`${S.noms[S.buzz]} a la main`;
- else if(q&&S.rates.includes(moi)&&(S.etape!=='reponse'||S.sec))t='Raté, une bouchée !';
+ else if(q&&S.rates.includes(moi)&&S.etape!=='reponse')t='Raté, une bouchée !';
  else if(q&&S.etape==='temps')t='Trop tard, une bouchée !';
  else if(S.scene==='sortie')t=S.out<0?'Égalité…':'Tu es en finale !';
  else if(S.scene==='podium'){const r=[0,1,2].sort((a,b)=>(a===S.out)-(b===S.out)||S.scores[b]-S.scores[a]);const nul=S.scores[r[0]]===S.scores[r[1]];if(nul&&S.out!==moi)t='Mort subite !';else if(r[0]===moi){c='main';t='Tu as gagné !'}else t=r[1]===moi?'Deuxième':'Troisième'}
