@@ -2,7 +2,7 @@
 // cat : 'Culture du vide' | 'Culture générale' | 'Brainrot' | 'Dossier'
 // Les dossiers se jouent au vote, en attendant les vraies anecdotes.
 // Un niveau « rafale » se joue sans buzzer : tout le monde répond en même temps sur son téléphone, puis l'image s'affiche.
-// Une question peut avoir de 2 à 4 choix, et une image (img) montrée avec la réponse, ou plusieurs avec leur nom (imgs : [nom, image]).
+// Une question peut avoir de 2 à 4 choix, et une image (img) montrée avec la réponse, ou plusieurs avec leur nom (imgs : [nom, image, zoom et cadrage facultatifs]).
 const POKE = n => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${n}.png`;
 const IKEA = f => `https://www.ikea.com/be/fr/images/products/${f}_s5.jpg`;
 const ROT = f => `https://www.playbrainrot.org/images/characters/${f}.webp`;
@@ -36,7 +36,7 @@ const QUESTIONS = [
     { cat: 'Brainrot', q: 'Quel jeu a rendu le mot « sus » célèbre dans le monde entier ?', r: 'Among Us', note: 'Le mot existait déjà : la police britannique l’utilisait pour « suspect ».' },
     { cat: 'Culture du vide', q: 'Trois vrais villages français, un faux. Lequel n’existe pas ?', choix: ['Arnac-la-Poste', 'Poil', 'Trécon', 'Moncul-sur-Mer'], r: 'Moncul-sur-Mer', note: 'Les trois autres existent vraiment.' },
     { cat: 'Culture du vide', q: 'Qu’est-ce qui pèse le plus lourd ?', choix: ['Teddy Riner', '5 000 nuggets'], r: 'Teddy Riner', note: '5 000 nuggets pèsent environ 80 kilos.' },
-    { cat: 'Brainrot', q: 'Trois vrais italian brainrot, un faux. Lequel n’existe pas ?', choix: ['Rhino Toasterino', 'Svinino Bombondino', 'Tacchino Lavatrino', 'Piccione Macchina'], r: 'Tacchino Lavatrino', note: 'Le dindon machine à laver n’existe pas. Le cochon grenade, si.', imgs: [['Rhino Toasterino', ROT('rhino-toasterino')], ['Svinino Bombondino', ROT('svinino-bombondino')], ['Piccione Macchina', ROT('piccione-macchina')]] },
+    { cat: 'Brainrot', q: 'Trois vrais italian brainrot, un faux. Lequel n’existe pas ?', choix: ['Rhino Toasterino', 'Svinino Bombondino', 'Tacchino Lavatrino', 'Piccione Macchina'], r: 'Tacchino Lavatrino', note: 'Le dindon machine à laver n’existe pas. Le cochon grenade, si.', imgs: [['Rhino Toasterino', ROT('rhino-toasterino')], ['Svinino Bombondino', ROT('svinino-bombondino')], ['Piccione Macchina', 'https://yumcut.com/brainrot-data/piccione-macchina/original/prepared.webp', 1.4, '50% 52%']] },
     { cat: 'Brainrot', q: 'Mon premier est mon deuxième. Mon deuxième est mon troisième. Mon troisième est mon premier. Mon quatrième n’a rien demandé. Mon tout a une batte en bois.', r: 'Tung Tung Tung Sahur' },
     { cat: 'Brainrot', q: 'Prends le nombre de Tung dans Tung Tung Tung Sahur. Ajoute le nombre de ginz dans un paquet classique, puis le prix d’un gramme de beuh. Enlève le tout de 100. Combien ?', r: '67', note: '3 + 20 + 10 = 33, et 100 − 33 = 67. Six-seven.' },
   ],

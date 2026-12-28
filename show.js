@@ -196,7 +196,7 @@ const reserve={};
 // Plusieurs images avec la réponse, une par une. Une image qui ne charge pas disparaît, les autres restent.
 const precharger=n=>{for(const q of QUESTIONS[n])for(const u of [q.img,...(q.imgs||[]).map(x=>x[1])])if(u&&!reserve[u])(reserve[u]=new Image()).src=u};
 let vuPhotos='';
-function galerie(l,cle){const c=l.length?cle:'';if(vuPhotos===c)return;vuPhotos=c;const g=$('photos');g.hidden=!l.length;g.replaceChildren(...l.map(([nom,src],i)=>{const f=el('figure','or'),d=el('div'),v=new Image();f.style.animationDelay=i*.45+'s';v.alt=nom;v.onerror=()=>f.remove();v.src=src;d.append(v,el('figcaption','',nom));f.append(d);return f}))}
+function galerie(l,cle){const c=l.length?cle:'';if(vuPhotos===c)return;vuPhotos=c;const g=$('photos');g.hidden=!l.length;g.replaceChildren(...l.map(([nom,src,zoom,cadrage],i)=>{const f=el('figure','or'),d=el('div'),v=new Image();f.style.animationDelay=i*.45+'s';v.alt=nom;v.onerror=()=>f.remove();v.src=src;if(zoom)v.style.cssText=`object-position:${cadrage||'50% 50%'};transform:scale(${zoom})`;const w=el('span');w.append(v);d.append(w,el('figcaption','',nom));f.append(d);return f}))}
 function niveau(n){stop();preparerIntro(n);precharger(n);E={...E,scene:'niveau',niv:n,qi:0,buzz:-1,rates:[],info:''};joue('niveau',n);compte=6;compter();montrer()}
 function compter(){stop();tic=setInterval(()=>{compte--;if(compte<=0){stop();joue('croque')}else if(compte<=3)joue('tic',true);montrer()},1000)}
 function poser(i){stop();E={...E,scene:'question',qi:i,etape:'lue',reste:20,buzz:-1,rates:[],info:'',votes:[null,null,null],justes:[]};joue('question');
