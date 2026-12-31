@@ -2,7 +2,7 @@
    9 cases, de 0 à 8. Le zéro fait perdre toutes les mises sauf celles posées sur lui, et tout le monde croque. */
 /* Numéro de version : à augmenter à chaque mise à jour, ici et dans les « ?v= » des trois pages.
    Un téléphone resté sur une vieille page se recharge tout seul, et la régie dit quand c'est le PC qui est en retard. */
-const VERSION=31;
+const VERSION=32;
 const aJour=v=>{if(!(v>VERSION))return;try{if(sessionStorage.getItem('sbl-v')==v)return;sessionStorage.setItem('sbl-v',v)}catch{return}location.reload()};
 const ROUGES=[1,4,6,7],CYLINDRE=[0,7,2,4,5,1,8,6,3],JETONS=['#2f7dff','#19a463','#ff7a1a'];
 const couleur=n=>n===0?'zero':ROUGES.includes(n)?'rouge':'noir';
